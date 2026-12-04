@@ -343,3 +343,46 @@ test("safe requests do not require a frontend origin", () => {
 
     assert.equal(nextCalled, true);
 });
+
+test("unsafe requests accept local loopback ports and same-origin hosts while rejecting lookalikes", () => {
+    for (const allowedOrigin of [
+        "http://localhost:3000",
+        "http://127.0.0.1:8080",
+        "http://localhost:5173"
+    ]) {
+        let called = false;
+        csrfOrigin({
+            method: "POST",
+            get: header => header === "Origin" ? allowedOrigin : null
+        }, responseStub(), () => {
+            called = true;
+        });
+        assert.equal(called, true, `Expected local origin ${allowedOrigin} to be allowed`);
+    }
+
+    let sameOriginCalled = false;
+    csrfOrigin({
+        method: "POST",
+        protocol: "https",
+        get: header => {
+            if (header === "Origin") return "https://groupcars.example.com";
+            if (header === "host") return "groupcars.example.com";
+            return null;
+        }
+    }, responseStub(), () => {
+        sameOriginCalled = true;
+    });
+    assert.equal(sameOriginCalled, true);
+
+    const lookalikeRes = responseStub();
+    let lookalikeCalled = false;
+    csrfOrigin({
+        method: "POST",
+        protocol: "http",
+        get: header => header === "Origin" ? "http://localhost.attacker.example" : null
+    }, lookalikeRes, () => {
+        lookalikeCalled = true;
+    });
+    assert.equal(lookalikeCalled, false);
+    assert.equal(lookalikeRes.statusCode, 403);
+});
