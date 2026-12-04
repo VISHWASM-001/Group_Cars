@@ -6,7 +6,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const csrfOrigin = require("./middleware/csrf-origin");
 const authRoutes = require("./routes/auth.routes");
-const { getFrontendOrigins } = require("./utils/auth-cookie");
+const { getFrontendOrigins, isOriginAllowed } = require("./utils/auth-cookie");
 
 const app = express();
 const allowedOrigins = getFrontendOrigins();
@@ -25,16 +25,18 @@ app.use(helmet({
     contentSecurityPolicy: false,
     crossOriginResourcePolicy: false
 }));
-app.use(cors({
-    origin(origin, callback) {
-        if (!origin || allowedOrigins.has(origin)) {
-            return callback(null, true);
-        }
-        const error = new Error("Origin not allowed by CORS.");
-        error.status = 403;
-        return callback(error);
-    },
-    credentials: true
+app.use(cors((req, callback) => {
+    callback(null, {
+        origin(origin, originCallback) {
+            if (!origin || isOriginAllowed(origin, req, allowedOrigins)) {
+                return originCallback(null, true);
+            }
+            const error = new Error("Origin not allowed by CORS.");
+            error.status = 403;
+            return originCallback(error);
+        },
+        credentials: true
+    });
 }));
 app.use(express.json({ limit: "16kb" }));
 app.use(csrfOrigin);
