@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="../js/core/change_backend_url.js"></script>
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png">
+
+    <title>Cars | Group Cars</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10">
+    <link rel="stylesheet" href="../assets/css/toast.css">
+    <link rel="stylesheet" href="../assets/css/slideshow.css?v=11">
+</head>
+
+<body class="slideshow-page">
+    <div id="navbar"></div>
+
+    <main class="showroom-shell" id="showroomShell">
+        <section class="hero-greeting" id="heroGreeting" hidden aria-label="User greeting">
+            <h1 class="hero-greeting-title" id="heroGreetingTitle">
+                <span class="hero-greeting-prefix">Hello,</span>
+                <span class="hero-greeting-name" id="heroGreetingName"></span>
+            </h1>
+        </section>
+
+        <section class="stage-wrapper" id="stageWrapper" aria-roledescription="carousel" aria-label="Featured cars">
+            <div class="stage-viewport" id="stageViewport" data-mode="glide">
+                <div class="stage-track" id="stageTrack"></div>
+
+                <button type="button" class="stage-arrow stage-arrow-prev" id="prevBtn" aria-label="Previous car (Left arrow)">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+
+                <button type="button" class="stage-arrow stage-arrow-next" id="nextBtn" aria-label="Next car (Right arrow)">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+
+                <div class="stage-hud-bottom">
+                    <div class="car-caption" id="carCaption" aria-live="polite" role="link" tabindex="0">
+                        <p class="car-brand" id="carBrand"></p>
+                        <h2 class="car-title" id="carTitle"></h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="filmstrip-section" aria-label="All cars catalog">
+            <div class="filmstrip-header">
+                <div class="category-bar-wrap" id="categoryBarWrap">
+                    <div class="category-pill-indicator" id="categoryPillIndicator" aria-hidden="true"></div>
+                    <div class="category-bar" id="categoryBar" role="tablist" aria-label="Filter cars by type"></div>
+                </div>
+                <span class="filmstrip-count" id="filmstripCount">Showing 43 cars</span>
+            </div>
+            <div class="filmstrip-track" id="filmstripTrack" aria-label="Cars list"></div>
+        </section>
+    </main>
+
+    <script src="../js/shared/toast.js"></script>
+    <script src="../js/shared/navbar.js"></script>
+    <script src="../js/features/slideshow/cars-data.js"></script>
+    <script src="../js/features/slideshow/slideshow.js"></script>
+</body>
+
+</html>

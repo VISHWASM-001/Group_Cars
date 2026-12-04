@@ -1,0 +1,772 @@
+/* Car Detail Page — Colorful Studio Daylight, San Francisco Typography & Keynote Scroll Reveals */
+
+.car-detail-page {
+    --sf-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    --sf-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+    --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    --cat-accent: #2563eb;
+    --cat-accent-soft: rgba(37, 99, 235, 0.14);
+    font-family: var(--sf-text);
+    background:
+        radial-gradient(circle at 10% 8%, rgba(37, 99, 235, 0.09), transparent 40%),
+        radial-gradient(circle at 90% 14%, rgba(249, 115, 22, 0.09), transparent 42%),
+        var(--page-bg);
+    overflow-x: hidden;
+}
+
+.car-detail-page[data-category="Hatchback"] {
+    --cat-accent: #2563eb;
+    --cat-accent-soft: rgba(37, 99, 235, 0.14);
+}
+
+.car-detail-page[data-category="SUV"] {
+    --cat-accent: #f97316;
+    --cat-accent-soft: rgba(249, 115, 22, 0.14);
+}
+
+.car-detail-page[data-category="Sedan"] {
+    --cat-accent: #7c3aed;
+    --cat-accent-soft: rgba(124, 58, 237, 0.14);
+}
+
+.car-detail-page[data-category="MPV"] {
+    --cat-accent: #059669;
+    --cat-accent-soft: rgba(5, 150, 105, 0.14);
+}
+
+.car-detail-page[data-category="Full-Size SUV"] {
+    --cat-accent: #e11d48;
+    --cat-accent-soft: rgba(225, 29, 72, 0.14);
+}
+
+.car-detail-page[data-category="EV"] {
+    --cat-accent: #0891b2;
+    --cat-accent-soft: rgba(8, 145, 178, 0.14);
+}
+
+.car-detail-shell {
+    width: min(calc(100% - 32px), 1200px);
+    margin: 0 auto;
+    padding: 18px 0 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Breadcrumb Navigation */
+
+.car-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.back-link,
+.pager-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--sf-text);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: color 200ms ease, transform 200ms var(--ease-apple);
+}
+
+.back-link:hover,
+.pager-link:hover {
+    color: var(--brand-blue);
+}
+
+.back-link:hover {
+    transform: translateX(-3px);
+}
+
+.car-pager {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Full-Bleed Hero with Scroll Parallax */
+
+.car-hero {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: clamp(380px, 62vh, 640px);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 72% 24%, var(--cat-accent-soft), transparent 52%),
+        radial-gradient(circle at 22% 78%, rgba(249, 115, 22, 0.08), transparent 48%),
+        linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(239, 246, 255, 0.72) 52%, rgba(248, 250, 252, 0) 100%);
+}
+
+.car-hero-media {
+    width: 100%;
+    height: 100%;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    will-change: transform, opacity;
+}
+
+.car-hero-media img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 600ms ease, transform 900ms var(--ease-apple);
+}
+
+.car-hero-media img.loaded {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Centered Brand (Small Bold) & Sub-Brand / Model (Large Bold) Header Above Hero Photo */
+
+.car-title-band {
+    width: min(100%, 860px);
+    margin: 0 auto;
+    padding: clamp(10px, 2vh, 22px) 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.car-brand-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.car-brand-label {
+    font-family: var(--sf-display);
+    font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand-red, #b91c1c);
+    animation: brandTextReveal 780ms var(--ease-apple) 40ms both;
+}
+
+.car-model-title {
+    font-family: var(--sf-display);
+    font-size: clamp(2.8rem, 6.8vw, 5.2rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    text-align: center;
+    text-wrap: balance;
+    color: #0f172a;
+    animation: modelTitleReveal 840ms var(--ease-apple) 120ms both;
+}
+
+@supports (-webkit-background-clip: text) {
+    .car-model-title {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 54%, var(--cat-accent) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+.car-title-underline {
+    width: min(100%, 420px);
+    height: 2px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.04) 0%, #b91c1c 35%, var(--cat-accent) 65%, rgba(15, 23, 42, 0.04) 100%);
+    transform-origin: center center;
+    animation: titleLineDraw 900ms var(--ease-apple) 200ms both;
+}
+
+@keyframes brandTextReveal {
+    0% {
+        opacity: 0;
+        letter-spacing: 0.34em;
+        transform: translate3d(0, 14px, 0);
+        clip-path: inset(0 0 100% 0);
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        letter-spacing: 0.22em;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 0% 0);
+        filter: blur(0px);
+    }
+}
+
+@keyframes modelTitleReveal {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.97);
+        clip-path: inset(0 0 100% 0);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        clip-path: inset(0 0 0% 0);
+        filter: blur(0px);
+    }
+}
+
+@keyframes titleLineDraw {
+    0% {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+/* Single-Column Spec Flow (One Info Per Row) */
+
+.car-specs-flow {
+    width: min(100%, 860px);
+    margin: 12px auto 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.info-row {
+    position: relative;
+    padding: clamp(32px, 5vw, 48px) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* Colorful Animated Hairline Divider Drawing Left-to-Right on Scroll */
+.info-row::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(249, 115, 22, 0.22), rgba(15, 23, 42, 0.06));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 950ms var(--ease-apple) 160ms;
+}
+
+.info-row.is-revealed::after {
+    transform: scaleX(1);
+}
+
+.info-label {
+    font-family: var(--sf-text);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-blue);
+}
+
+.info-value {
+    font-family: var(--sf-display);
+    font-size: clamp(2rem, 4.6vw, 3.35rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.036em;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+}
+
+.info-value.medium {
+    font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+    letter-spacing: -0.028em;
+}
+
+.info-value.small {
+    font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+    letter-spacing: -0.022em;
+}
+
+.info-value.accent {
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.info-note {
+    font-family: var(--sf-text);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    color: var(--text-secondary);
+    max-width: 62ch;
+}
+
+/* Mileage Breakdown (One Line Per Powertrain) */
+
+.mileage-breakdown {
+    list-style: none;
+    width: 100%;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mileage-breakdown li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--sf-text);
+    font-size: 15px;
+    color: var(--text-secondary);
+    padding: 6px 0;
+}
+
+.mileage-breakdown li strong {
+    font-family: var(--sf-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-orange);
+    white-space: nowrap;
+}
+
+/* Colors Grid */
+
+.colors-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+    margin-top: 10px;
+}
+
+.color-swatch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px 7px 7px;
+    border-radius: 9999px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--text-secondary);
+    font-family: var(--sf-text);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition:
+        color 200ms ease,
+        transform 220ms var(--ease-apple),
+        background-color 200ms ease,
+        border-color 200ms ease,
+        box-shadow 220ms ease;
+}
+
+.color-swatch-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(15, 23, 42, 0.18);
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.color-swatch-btn.is-selected {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-color: rgba(15, 23, 42, 0.34);
+    box-shadow:
+        0 8px 22px rgba(15, 23, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.swatch-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow:
+        inset 0 0 0 1px rgba(15, 23, 42, 0.16),
+        0 3px 10px rgba(15, 23, 42, 0.14);
+}
+
+/* Variants & Type Selector (First Section Below Hero) */
+
+.variants-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.variants-top-section .variants-header-row {
+    padding-top: 26px;
+    padding-bottom: 34px;
+    gap: 14px;
+}
+
+.fuel-type-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.fuel-pill-btn {
+    appearance: none;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--text-secondary);
+    font-family: var(--sf-text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    transition:
+        color 200ms ease,
+        background-color 200ms ease,
+        border-color 200ms ease,
+        transform 220ms var(--ease-apple),
+        box-shadow 220ms ease;
+}
+
+.fuel-pill-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(15, 23, 42, 0.2);
+    transform: translateY(-1px);
+    box-shadow:
+        0 6px 16px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.fuel-pill-btn.is-active {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--text-primary);
+    border-color: rgba(15, 23, 42, 0.34);
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.variants-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.variant-pill-btn {
+    appearance: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 170px;
+    padding: 13px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--text-secondary);
+    text-align: left;
+    cursor: pointer;
+    box-shadow:
+        0 4px 14px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition:
+        color 200ms ease,
+        transform 220ms var(--ease-apple),
+        border-color 200ms ease,
+        background-color 200ms ease,
+        box-shadow 220ms ease;
+}
+
+.variant-pill-btn:hover {
+    color: var(--text-primary);
+    border-color: rgba(15, 23, 42, 0.2);
+    background: rgba(255, 255, 255, 0.72);
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.variant-pill-btn.is-active {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(15, 23, 42, 0.36);
+    color: var(--text-primary);
+    box-shadow:
+        0 10px 26px rgba(15, 23, 42, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.variant-pill-name {
+    font-family: var(--sf-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: inherit;
+}
+
+.variant-pill-meta {
+    font-family: var(--sf-text);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-muted);
+}
+
+.variant-pill-btn.is-active .variant-pill-meta {
+    color: var(--text-secondary);
+}
+
+.selected-variant-summary {
+    font-family: var(--sf-text);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--brand-blue);
+    margin-top: 2px;
+}
+
+@keyframes pricePopIn {
+    0% {
+        opacity: 0.45;
+        transform: translate3d(0, 8px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.is-price-updating {
+    animation: pricePopIn 320ms var(--ease-apple);
+}
+
+/* Staggered Scroll-Reveal Choreography */
+
+.reveal-row .reveal-label {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition:
+        opacity 700ms var(--ease-apple) 0ms,
+        transform 780ms var(--ease-apple) 0ms;
+}
+
+.reveal-row .reveal-value {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0) scale(0.975);
+    filter: blur(10px);
+    transition:
+        opacity 860ms var(--ease-apple) 90ms,
+        transform 960ms var(--ease-apple) 90ms,
+        filter 860ms var(--ease-apple) 90ms;
+}
+
+.reveal-row .reveal-sub {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    filter: blur(4px);
+    transition:
+        opacity 820ms var(--ease-apple) 180ms,
+        transform 900ms var(--ease-apple) 180ms,
+        filter 820ms var(--ease-apple) 180ms;
+}
+
+.reveal-row.is-revealed .reveal-label,
+.reveal-row.is-revealed .reveal-value,
+.reveal-row.is-revealed .reveal-sub {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+}
+
+@media (max-width: 768px) {
+    .car-detail-shell {
+        width: calc(100% - 28px);
+        padding: 14px 0 64px;
+        gap: 18px;
+    }
+
+    .car-breadcrumb {
+        gap: 8px 12px;
+    }
+
+    .back-link,
+    .pager-link {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    .car-pager {
+        gap: 14px;
+    }
+
+    .car-hero {
+        height: clamp(270px, 46vh, 360px);
+    }
+
+    .car-hero-media {
+        padding: 10px 14px;
+    }
+
+    .car-title-band {
+        padding: 8px 0 4px;
+        gap: 8px;
+    }
+
+    .car-brand-label {
+        font-size: 12.5px;
+        letter-spacing: 0.2em;
+    }
+
+    .car-model-title {
+        font-size: clamp(2.2rem, 9.4vw, 3.2rem);
+    }
+
+    .car-specs-flow {
+        margin-top: 4px;
+    }
+
+    .info-row {
+        padding: 24px 0;
+        gap: 8px;
+    }
+
+    .info-label {
+        font-size: 11.5px;
+    }
+
+    .info-value {
+        font-size: clamp(1.55rem, 6.8vw, 2.25rem);
+    }
+
+    .info-value.medium {
+        font-size: clamp(1.28rem, 5.2vw, 1.75rem);
+    }
+
+    .info-value.small {
+        font-size: clamp(1.1rem, 4.4vw, 1.4rem);
+    }
+
+    .info-note {
+        font-size: 14px;
+    }
+
+    .mileage-breakdown li {
+        flex-direction: column;
+        gap: 2px;
+        font-size: 14px;
+    }
+
+    .colors-grid {
+        gap: 10px;
+    }
+
+    .color-swatch-btn {
+        padding: 6px 12px 6px 6px;
+        font-size: 12.5px;
+    }
+
+    .swatch-dot {
+        width: 20px;
+        height: 20px;
+    }
+
+    .fuel-type-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .fuel-type-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .fuel-pill-btn {
+        flex: 0 0 auto;
+        padding: 7px 14px;
+        font-size: 12.5px;
+    }
+
+    .variants-list {
+        gap: 10px;
+    }
+
+    .variant-pill-btn {
+        flex: 1 1 calc(50% - 5px);
+        min-width: 140px;
+        padding: 11px 14px;
+        border-radius: 14px;
+    }
+
+    .variant-pill-name {
+        font-size: 14.5px;
+    }
+
+    .variant-pill-meta {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .car-brand-label,
+    .car-model-title,
+    .car-title-underline,
+    .reveal-row .reveal-label,
+    .reveal-row .reveal-value,
+    .reveal-row .reveal-sub,
+    .info-row::after {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
