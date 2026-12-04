@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="frontend/assets/images/favicon.jpeg" alt="Group Cars" width="96" />
+</p>
+
 # Group Cars
 
 **Group Cars** is a group-buying car platform designed to connect customers with authorized dealerships for better vehicle deals.
@@ -78,7 +82,7 @@ Group_Cars/
     │   │   ├── style.css
     │   │   └── toast.css
     │   └── images/
-    │       └── favicon.png
+    │       └── favicon.jpeg
     ├── js/
     │   ├── core/
     │   │   └── change_backend_url.js # API base URL & fetch cookie wrapper
@@ -113,71 +117,3 @@ Group_Cars/
     └── serve.json
 ```
 
----
-
-## Getting Started
-
-### Prerequisites
-
-- **Node.js** `>= 20`
-- **MongoDB** instance (local or MongoDB Atlas)
-
-### 1. Configure Environment Variables
-
-Create `backend/.env` (see [backend/.example.env](file:///home/tejas/Group_Cars/backend/.example.env)):
-
-```env
-PORT=4000
-NODE_ENV=development
-MONGO_URI=mongodb://127.0.0.1:27017/group_cars
-JWT_SECRET=replace-with-a-long-random-secret
-FRONTEND_URL=http://localhost:5500
-FRONTEND_ORIGINS=http://localhost:5500,http://127.0.0.1:5500
-```
-
-### 2. Install & Run
-
-```bash
-cd backend
-npm install
-npm start
-```
-
-The Express server starts on `http://localhost:4000` (or the configured `PORT`) and serves both the `/api/*` endpoints and the frontend pages:
-- **Login**: `http://localhost:4000/login` (and `/`)
-- **Sign Up**: `http://localhost:4000/signup`
-- **Cars Showroom**: `http://localhost:4000/cars` (and `/slideshow`)
-- **Car Details**: `http://localhost:4000/car?slug=maruti-suzuki-swift`
-
-*(Optional)* You can also serve `frontend/` separately on port `5500` using `npx serve -l 5500` with `frontend/serve.json`.
-
----
-
-## API Reference
-
-| Method | Endpoint | Auth | Description |
-| --- | --- | --- | --- |
-| `GET` | `/api/health` | Public | Health check (`{ ok: true }`) |
-| `POST` | `/api/auth/signup` | Public | Create account (`username`, `email`, `password`) and set session cookie |
-| `POST` | `/api/auth/login` | Public | Authenticate with `login` (username or email) and `password` |
-| `GET` | `/api/auth/login-rate-limit` | Public | Return current device/IP login restriction status |
-| `GET` | `/api/auth/session` | Cookie | Return the currently authenticated user |
-| `POST` | `/api/auth/logout` | Cookie | Increment `sessionVersion` and clear the session cookie |
-
----
-
-## Running Tests
-
-### Backend Tests
-
-```bash
-cd backend
-npm test
-```
-
-### Frontend Tests
-
-```bash
-cd frontend
-npm test
-```
