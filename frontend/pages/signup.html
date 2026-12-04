@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="../js/core/change_backend_url.js"></script>
+    <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpeg">
+
+    <title>Sign Up | Group Cars</title>
+    <link rel="stylesheet" href="../assets/css/style.css?v=10">
+    <link rel="stylesheet" href="../assets/css/toast.css">
+</head>
+
+<body>
+    <script src="../js/shared/auth-page-session-prompt.js"></script>
+    <div id="navbar"></div>
+
+    <main class="auth-container">
+        <header class="auth-header">
+            <h1>Sign Up</h1>
+            <p class="auth-subtitle">Create your account.</p>
+        </header>
+
+        <div class="auth-content">
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        minlength="3"
+                        maxlength="30"
+                        pattern="[A-Za-z0-9_]{3,30}"
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        maxlength="254"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="At least 6 characters"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-visibility-toggle"
+                            data-password-toggle="password"
+                            aria-controls="password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="main-button">Sign up</button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a id="loginLink" href="/login">Login</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="../js/shared/toast.js"></script>
+    <script src="../js/shared/navbar.js"></script>
+    <script src="../js/shared/auth-redirect.js"></script>
+    <script src="../js/shared/password-visibility.js"></script>
+    <script src="../js/shared/auth-mechanics.js"></script>
+    <script src="../js/features/auth/signup.js"></script>
+</body>
+
+</html>

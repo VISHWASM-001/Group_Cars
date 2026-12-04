@@ -1,0 +1,434 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
+import test from "node:test";
+
+const EXPECTED_CARS = [
+    { name: "Maruti Suzuki Swift", category: "Hatchback" },
+    { name: "Maruti Suzuki Baleno", category: "Hatchback" },
+    { name: "Hyundai i10", category: "Hatchback" },
+    { name: "Hyundai Grand i10 Nios", category: "Hatchback" },
+    { name: "Renault Kwid", category: "Hatchback" },
+    { name: "Maruti Suzuki Wagon R", category: "Hatchback" },
+    { name: "Maruti Suzuki Alto K10", category: "Hatchback" },
+    { name: "Hyundai i20", category: "Hatchback" },
+    { name: "Tata Tiago", category: "Hatchback" },
+    { name: "Hyundai Creta", category: "SUV" },
+    { name: "Tata Punch", category: "SUV" },
+    { name: "Tata Nexon", category: "SUV" },
+    { name: "Maruti Suzuki Brezza", category: "SUV" },
+    { name: "Maruti Suzuki Fronx", category: "SUV" },
+    { name: "Kia Seltos", category: "SUV" },
+    { name: "Kia Sonet", category: "SUV" },
+    { name: "Maruti Suzuki Grand Vitara", category: "SUV" },
+    { name: "Toyota Urban Cruiser Hyryder", category: "SUV" },
+    { name: "Mahindra XUV 3XO", category: "SUV" },
+    { name: "Mahindra XUV700", category: "SUV" },
+    { name: "Mahindra XUV 7XO", category: "SUV" },
+    { name: "Mahindra Scorpio-N", category: "SUV" },
+    { name: "Mahindra Thar", category: "SUV" },
+    { name: "Honda City", category: "Sedan" },
+    { name: "Maruti Suzuki Dzire", category: "Sedan" },
+    { name: "Honda Amaze", category: "Sedan" },
+    { name: "Volkswagen Virtus", category: "Sedan" },
+    { name: "Skoda Slavia", category: "Sedan" },
+    { name: "Hyundai Verna", category: "Sedan" },
+    { name: "Toyota Innova Crysta", category: "MPV" },
+    { name: "Toyota Innova Hycross", category: "MPV" },
+    { name: "Maruti Suzuki Ertiga", category: "MPV" },
+    { name: "Maruti Suzuki XL6", category: "MPV" },
+    { name: "Toyota Fortuner", category: "Full-Size SUV" },
+    { name: "Kia Carens", category: "MPV" },
+    { name: "MG Windsor EV", category: "EV" },
+    { name: "Tata Nexon EV", category: "EV" },
+    { name: "Tata Punch EV", category: "EV" },
+    { name: "Tata Tiago EV", category: "EV" },
+    { name: "Mahindra XEV 9e", category: "EV" },
+    { name: "Mahindra XEV 9S", category: "EV" },
+    { name: "Mahindra BE 6", category: "EV" },
+    { name: "MG Comet EV", category: "EV" }
+];
+
+const carsDataSource = await readFile(
+    new URL("../js/features/slideshow/cars-data.js", import.meta.url),
+    "utf8"
+);
+
+const slideshowSource = await readFile(
+    new URL("../js/features/slideshow/slideshow.js", import.meta.url),
+    "utf8"
+);
+
+const carDetailsDataSource = await readFile(
+    new URL("../js/features/car/car-details-data.js", import.meta.url),
+    "utf8"
+);
+
+const carDetailSource = await readFile(
+    new URL("../js/features/car/car-detail.js", import.meta.url),
+    "utf8"
+);
+
+test("CARS_CATALOG contains all 43 expected cars with valid online image URLs", () => {
+    const window = {
+        location: { protocol: "https:", href: "https://example.com/slideshow" }
+    };
+    runInNewContext(carsDataSource, { window, encodeURIComponent });
+
+    const catalog = window.CARS_CATALOG;
+    assert.equal(catalog.length, EXPECTED_CARS.length);
+
+    catalog.forEach((entry, idx) => {
+        assert.equal(entry.name, EXPECTED_CARS[idx].name);
+        assert.equal(entry.category, EXPECTED_CARS[idx].category);
+        assert.match(entry.image, /^https:\/\//);
+        assert.match(entry.fallbackImage, /^https:\/\//);
+        assert.ok(entry.brand.length > 0);
+        assert.ok(entry.model.length > 0);
+        assert.ok(entry.wikiTitle.length > 0);
+        assert.ok(entry.searchQuery.length > 0);
+    });
+});
+
+test("slideshow.js syntax is valid and initializes cleanly with catalog", () => {
+    function makeElement(tag = "div") {
+        const classes = new Set();
+        const attrs = new Map();
+        const children = [];
+        const listeners = new Map();
+
+        return {
+            tagName: tag.toUpperCase(),
+            dataset: {},
+            style: {},
+            children,
+            offsetWidth: 100,
+            classList: {
+                add: (...names) => names.forEach((n) => classes.add(n)),
+                remove: (...names) => names.forEach((n) => classes.delete(n)),
+                toggle: (n, force) => {
+                    if (force === undefined) {
+                        if (classes.has(n)) classes.delete(n);
+                        else classes.add(n);
+                    } else if (force) {
+                        classes.add(n);
+                    } else {
+                        classes.delete(n);
+                    }
+                },
+                contains: (n) => classes.has(n)
+            },
+            set className(val) {
+                classes.clear();
+                String(val).split(/\s+/).filter(Boolean).forEach((n) => classes.add(n));
+            },
+            get className() {
+                return Array.from(classes).join(" ");
+            },
+            setAttribute: (k, v) => attrs.set(k, String(v)),
+            getAttribute: (k) => attrs.get(k),
+            addEventListener: (type, fn) => {
+                if (!listeners.has(type)) listeners.set(type, []);
+                listeners.get(type).push(fn);
+            },
+            removeEventListener: () => {},
+            appendChild: (child) => {
+                children.push(child);
+                return child;
+            },
+            append: (...items) => items.forEach((item) => children.push(item)),
+            querySelector: (selector) => {
+                if (selector === "img") {
+                    const stack = [...children];
+                    while (stack.length) {
+                        const node = stack.shift();
+                        if (node.tagName === "IMG") return node;
+                        if (node.children) stack.push(...node.children);
+                    }
+                }
+                return null;
+            },
+            querySelectorAll: (selector) => {
+                const cls = selector.startsWith(".") ? selector.slice(1) : null;
+                if (!cls) return [];
+                return children.filter((c) => c.classList.contains(cls));
+            },
+            scrollIntoView: () => {},
+            set innerHTML(val) {
+                if (val === "") children.length = 0;
+            },
+            click: () => {
+                (listeners.get("click") || []).forEach((fn) => fn({ target: null }));
+            }
+        };
+    }
+
+    const scrollHistory = [];
+    const categoryBarWrap = makeElement("div");
+    categoryBarWrap.clientWidth = 320;
+    categoryBarWrap.scrollWidth = 720;
+    categoryBarWrap.scrollTo = (opts) => scrollHistory.push(opts.left);
+
+    const categoryPillIndicator = makeElement("div");
+
+    const heroGreeting = makeElement("section");
+    heroGreeting.hidden = true;
+    const heroGreetingName = makeElement("span");
+
+    const ids = new Map([
+        ["heroGreeting", heroGreeting],
+        ["heroGreetingName", heroGreetingName],
+        ["categoryBarWrap", categoryBarWrap],
+        ["categoryPillIndicator", categoryPillIndicator],
+        ["categoryBar", makeElement("div")],
+        ["stageWrapper", makeElement("section")],
+        ["stageViewport", makeElement("div")],
+        ["stageTrack", makeElement("div")],
+        ["prevBtn", makeElement("button")],
+        ["nextBtn", makeElement("button")],
+        ["carCaption", makeElement("div")],
+        ["carBrand", makeElement("p")],
+        ["carTitle", makeElement("h2")],
+        ["filmstripTrack", makeElement("div")],
+        ["filmstripCount", makeElement("span")]
+    ]);
+
+    const window = {
+        location: { protocol: "https:", href: "https://example.com/cars" }
+    };
+    runInNewContext(carsDataSource, { window, encodeURIComponent });
+
+    const document = {
+        readyState: "complete",
+        body: makeElement("body"),
+        fullscreenElement: null,
+        getElementById: (id) => ids.get(id),
+        createElement: (tag) => makeElement(tag),
+        addEventListener: () => {}
+    };
+
+    const localStorage = {
+        getItem: (key) => (key === "user" ? JSON.stringify({ id: "u1", username: "tejas" }) : null)
+    };
+
+    window.CARS_CATALOG = window.CARS_CATALOG;
+    runInNewContext(slideshowSource, {
+        window,
+        document,
+        localStorage,
+        Image: class {
+            set src(_) {}
+        },
+        fetch: async () => ({ ok: false }),
+        requestAnimationFrame: (fn) => {
+            if (typeof fn === "function" && fn.name !== "tickPlayback") fn(0);
+            return 1;
+        },
+        performance: { now: () => 0 },
+        encodeURIComponent
+    });
+
+    assert.equal(heroGreeting.hidden, false);
+    assert.equal(heroGreetingName.textContent, "tejas");
+
+    // Give mock category pills horizontal layout offsets for directional scroll verification
+    ids.get("categoryBar").children.forEach((pill, i) => {
+        pill.offsetLeft = 6 + i * 100;
+        pill.offsetWidth = 92;
+        pill.offsetHeight = 36;
+    });
+
+    assert.equal(ids.get("stageTrack").children.length, 43);
+    assert.equal(ids.get("filmstripTrack").children.length, 43);
+    assert.equal(ids.get("filmstripCount").textContent, "Showing 43 cars");
+    assert.equal(ids.get("categoryBar").children.length, 7);
+    assert.equal(ids.get("carBrand").textContent, "Maruti Suzuki");
+    assert.equal(ids.get("carTitle").textContent, "Swift");
+
+    // Advance to next slide — product grid stays completely independent (no active highlight)
+    ids.get("nextBtn").click();
+    assert.equal(ids.get("carBrand").textContent, "Maruti Suzuki");
+    assert.equal(ids.get("carTitle").textContent, "Baleno");
+    assert.equal(ids.get("filmstripTrack").children[1].classList.contains("is-active"), false);
+
+    // Filter product list to EV category (moving right) — scrolls right & carousel stays independent
+    scrollHistory.length = 0;
+    const evPill = ids.get("categoryBar").children[6];
+    evPill.click();
+    assert.equal(ids.get("filmstripTrack").children.length, 8);
+    assert.equal(ids.get("filmstripCount").textContent, "Showing 8 cars");
+    assert.equal(ids.get("stageTrack").children.length, 43);
+    assert.equal(ids.get("carTitle").textContent, "Baleno");
+    assert.ok(scrollHistory[scrollHistory.length - 1] > 0, "Moving right scrolls category bar right");
+
+    // Select Hatchback (moving left from EV) — scrolls left to reveal left-side options
+    const rightScrollPos = scrollHistory[scrollHistory.length - 1];
+    ids.get("categoryBar").children[1].click();
+    assert.ok(scrollHistory[scrollHistory.length - 1] < rightScrollPos, "Moving left scrolls category bar left");
+
+    // Re-select EV for final EV grid click assertion
+    evPill.click();
+
+    // Clicking active slide navigates to Baleno detail page
+    ids.get("stageTrack").children[1].click();
+    assert.equal(window.location.href, "/car?slug=maruti-suzuki-baleno");
+
+    // Clicking a card in the 2-per-row cars list navigates to its car detail page
+    ids.get("filmstripTrack").children[7].click();
+    assert.equal(window.location.href, "/car?slug=mg-comet-ev");
+});
+
+test("CAR_DETAILS_BY_SLUG covers all 43 cars with variant-wise single price, Bengaluru on-road, mileage, colors, and variants", () => {
+    const window = {};
+    runInNewContext(carsDataSource, { window, encodeURIComponent });
+    runInNewContext(carDetailsDataSource, { window });
+
+    const catalog = window.CARS_CATALOG;
+    const details = window.CAR_DETAILS_BY_SLUG;
+    const slugs = new Set();
+
+    for (const car of catalog) {
+        assert.ok(car.slug && !slugs.has(car.slug), `Unique slug required for ${car.name}`);
+        slugs.add(car.slug);
+
+        const info = details[car.slug];
+        assert.ok(info, `Missing detail record for ${car.name} (${car.slug})`);
+        assert.ok(info.status && info.seating, `Missing status/seating for ${car.name}`);
+        assert.ok(Array.isArray(info.colors) && info.colors.length >= 3);
+        assert.ok(Array.isArray(info.variants) && info.variants.length >= 3);
+
+        for (const variant of info.variants) {
+            assert.ok(variant.name && variant.fuel && variant.transmission, `Missing variant identity on ${car.name}`);
+            assert.ok(variant.exShowroom && !/[–-]/.test(variant.exShowroom), `Single ex-showroom price required on ${car.name} ${variant.name}: ${variant.exShowroom}`);
+            assert.ok(variant.onRoadBengaluru && !/[–-]/.test(variant.onRoadBengaluru), `Single Bengaluru on-road price required on ${car.name} ${variant.name}: ${variant.onRoadBengaluru}`);
+            assert.ok(variant.mileage && variant.engine && variant.highlight, `Missing variant specs on ${car.name} ${variant.name}`);
+        }
+    }
+});
+
+test("car-detail.js renders variant & type selector first and updates single price dynamically", () => {
+    function makeElement(tag = "div") {
+        const classes = new Set();
+        const children = [];
+        const listeners = new Map();
+        const el = {
+            tagName: tag.toUpperCase(),
+            style: {},
+            children,
+            classList: {
+                add: (...n) => n.forEach((c) => classes.add(c)),
+                remove: (...n) => n.forEach((c) => classes.delete(c)),
+                toggle: (c, force) => {
+                    if (force === undefined) {
+                        if (classes.has(c)) classes.delete(c);
+                        else classes.add(c);
+                    } else if (force) {
+                        classes.add(c);
+                    } else {
+                        classes.delete(c);
+                    }
+                },
+                contains: (c) => classes.has(c)
+            },
+            set className(val) {
+                classes.clear();
+                String(val).split(/\s+/).filter(Boolean).forEach((c) => classes.add(c));
+            },
+            setAttribute: () => {},
+            addEventListener: (type, fn) => {
+                if (!listeners.has(type)) listeners.set(type, []);
+                listeners.get(type).push(fn);
+            },
+            click: () => {
+                (listeners.get("click") || []).forEach((fn) => fn());
+            },
+            appendChild: (c) => {
+                children.push(c);
+                return c;
+            },
+            append: (...items) => children.push(...items),
+            querySelector: () => null,
+            querySelectorAll: (selector) => {
+                if (selector === ".fuel-pill-btn") {
+                    return children.filter((c) => c.classList.contains("fuel-pill-btn"));
+                }
+                return [];
+            },
+            set innerHTML(val) {
+                if (val === "") children.length = 0;
+            }
+        };
+        return el;
+    }
+
+    const ids = new Map([
+        ["backToSlideshowLink", makeElement("a")],
+        ["prevCarLink", makeElement("a")],
+        ["nextCarLink", makeElement("a")],
+        ["carHeroImage", makeElement("img")],
+        ["carBrandLabel", makeElement("p")],
+        ["carModelTitle", makeElement("h1")],
+        ["fuelTypeBar", makeElement("div")],
+        ["selectedVariantSummary", makeElement("p")],
+        ["carExShowroom", makeElement("p")],
+        ["carExShowroomNote", makeElement("p")],
+        ["carOnRoad", makeElement("p")],
+        ["mileageHeadingLabel", makeElement("p")],
+        ["carMileageSummary", makeElement("p")],
+        ["carVariantHighlight", makeElement("p")],
+        ["carEngine", makeElement("p")],
+        ["carTransmission", makeElement("p")],
+        ["carSeating", makeElement("p")],
+        ["colorsGrid", makeElement("div")],
+        ["variantsCount", makeElement("span")],
+        ["variantsList", makeElement("div")]
+    ]);
+
+    const window = {
+        location: { protocol: "https:", search: "?slug=mahindra-xev-9e" }
+    };
+    runInNewContext(carsDataSource, { window, encodeURIComponent });
+    runInNewContext(carDetailsDataSource, { window });
+
+    const document = {
+        readyState: "complete",
+        title: "",
+        body: makeElement("body"),
+        getElementById: (id) => ids.get(id),
+        createElement: (tag) => makeElement(tag),
+        addEventListener: () => {}
+    };
+
+    runInNewContext(carDetailSource, {
+        window,
+        document,
+        URLSearchParams,
+        fetch: async () => ({ ok: false }),
+        encodeURIComponent
+    });
+
+    assert.equal(ids.get("carModelTitle").textContent, "XEV 9e");
+    assert.equal(ids.get("carExShowroom").textContent, "₹21.90 Lakh");
+    assert.equal(ids.get("carOnRoad").textContent, "₹25.33 Lakh");
+    assert.equal(ids.get("carMileageSummary").textContent, "542 km");
+    assert.equal(ids.get("mileageHeadingLabel").textContent, "Certified Battery Range");
+    assert.equal(ids.get("colorsGrid").children.length, 8);
+    assert.equal(ids.get("variantsList").children.length, 5);
+    assert.equal(ids.get("fuelTypeBar").children.length, 3);
+    assert.equal(ids.get("backToSlideshowLink").href, "/cars");
+
+    // Clicking the 5th variant updates single prices and range dynamically
+    ids.get("variantsList").children[4].click();
+    assert.equal(ids.get("carExShowroom").textContent, "₹31.25 Lakh");
+    assert.equal(ids.get("carOnRoad").textContent, "₹37.83 Lakh");
+    assert.equal(ids.get("carMileageSummary").textContent, "656 km");
+
+    // Clicking Electric (79 kWh) filters to 3 models; clicking Electric (59 kWh) switches to 2 models and auto-updates single price
+    ids.get("fuelTypeBar").children[2].click();
+    assert.equal(ids.get("variantsList").children.length, 3);
+    assert.equal(ids.get("carExShowroom").textContent, "₹31.25 Lakh");
+
+    ids.get("fuelTypeBar").children[1].click();
+    assert.equal(ids.get("variantsList").children.length, 2);
+    assert.equal(ids.get("carExShowroom").textContent, "₹21.90 Lakh");
+});
