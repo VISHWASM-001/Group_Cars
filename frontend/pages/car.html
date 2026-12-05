@@ -5,14 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
+    <link rel="preconnect" href="https://commons.wikimedia.org">
+    <link rel="preconnect" href="https://upload.wikimedia.org">
+    <link rel="dns-prefetch" href="https://en.wikipedia.org">
 
     <script src="../js/core/change_backend_url.js"></script>
     <link rel="icon" type="image/jpeg" href="../assets/images/favicon.jpeg">
 
     <title>Car Specifications | Group Cars</title>
-    <link rel="stylesheet" href="../assets/css/style.css?v=10">
+    <link rel="stylesheet" href="../assets/css/style.css?v=11">
     <link rel="stylesheet" href="../assets/css/toast.css">
-    <link rel="stylesheet" href="../assets/css/car-detail.css?v=17">
+    <link rel="stylesheet" href="../assets/css/car-detail.css?v=19">
 </head>
 
 <body class="car-detail-page">
@@ -43,7 +46,7 @@
 
         <section class="car-hero" aria-label="Vehicle photo">
             <div class="car-hero-media">
-                <img id="carHeroImage" alt="" loading="eager">
+                <img id="carHeroImage" alt="" loading="eager" fetchpriority="high" decoding="async">
             </div>
         </section>
 
@@ -64,23 +67,30 @@
 
             <article class="info-row reveal-row">
                 <p class="info-value accent reveal-value" id="carOnRoad"></p>
-                <p class="info-note reveal-sub">Includes estimated Karnataka RTO road tax &amp; comprehensive insurance</p>
+                <p class="info-note reveal-sub" id="carOnRoadNote">Includes estimated Karnataka RTO road tax &amp; comprehensive insurance</p>
             </article>
 
             <article class="info-row reveal-row">
-
                 <p class="info-value reveal-value" id="carMileageSummary"></p>
                 <p class="info-note reveal-sub" id="carMileageNote">Certified mileage (ARAI)</p>
-                <p class="info-note reveal-sub" id="carVariantHighlight"></p>
             </article>
 
-          
+            <article class="info-row reveal-row">
+                <p class="info-value medium reveal-value" id="carEngine"></p>
+                <p class="info-note reveal-sub">Powertrain</p>
+            </article>
+
             <article class="info-row reveal-row">
                 <p class="info-value medium reveal-value" id="carTransmission"></p>
             </article>
 
             <article class="info-row reveal-row">
                 <p class="info-value medium reveal-value" id="carSeating"></p>
+            </article>
+
+            <article class="info-row reveal-row" id="keyFeaturesSection" hidden aria-label="Key features">
+                <h1>Key Features</h1>
+                <ul class="key-features-list reveal-sub" id="keyFeaturesList"></ul>
             </article>
 
             <article class="info-row reveal-row" aria-label="Available factory colors">

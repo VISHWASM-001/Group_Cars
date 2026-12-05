@@ -1,0 +1,1088 @@
+{
+  "metadata": {
+    "currency": "INR",
+    "rto_region": "Karnataka (Bengaluru)",
+    "price_reference_date": "2026-12",
+    "total_models": 20,
+    "tax_notes": {
+      "ice_and_hybrid_above_20_lakh_rto": "~18% lifetime road tax + statutory fees/cess + 1% TCS + insurance (~23% total markup over ex-showroom)",
+      "ev_above_25_lakh_rto": "10% lifetime road tax + statutory fees/cess + 1% TCS + insurance (~15% total markup over ex-showroom)"
+    }
+  },
+  "cars": [
+    {
+      "id": 1,
+      "brand": "Toyota",
+      "model": "Vellfire",
+      "segment": "Luxury Hybrid MPV",
+      "powertrain": "2.5L Strong Hybrid (Petrol + Electric), e-CVT, AWD",
+      "mileage": "19.28 kmpl (ARAI)",
+      "images": {
+        "exterior_url": "https://imgd.aeplcdn.com/1920x1080/n/cw/ec/154483/vellfire-exterior-right-front-three-quarter-4.png?isig=0&q=80&q=80",
+        "source_page_url": "https://www.carwale.com/toyota-cars/vellfire/"
+      },
+      "variants": [
+        {
+          "name": "Hi",
+          "ex_showroom_inr": 11999000,
+          "ex_showroom_formatted": "₹1.20 Cr",
+          "on_road_karnataka_inr": 14824473,
+          "on_road_karnataka_formatted": "₹1.48 Cr",
+          "rto_karnataka_inr": 2210820
+        },
+        {
+          "name": "VIP Executive Lounge",
+          "ex_showroom_inr": 12999000,
+          "ex_showroom_formatted": "₹1.30 Cr",
+          "on_road_karnataka_inr": 16053036,
+          "on_road_karnataka_formatted": "₹1.61 Cr",
+          "rto_karnataka_inr": 2390820
+        }
+      ],
+      "key_features": [
+        "190 bhp 2.5L self-charging strong hybrid with AWD",
+        "Powered Ottoman captain seats with heating, ventilation & massage (VIP)",
+        "Detachable rear seat touchscreen control panels & fold-out tables",
+        "Dual panoramic sunroofs & powered sliding rear doors",
+        "15-speaker JBL surround sound system",
+        "360-degree camera & Toyota Safety Sense ADAS"
+      ],
+      "color_variants": [
+        "Platinum White Pearl",
+        "Precious Metal",
+        "Black"
+      ]
+    },
+    {
+      "id": 2,
+      "brand": "BMW",
+      "model": "X7",
+      "segment": "Full-Size Luxury SUV",
+      "powertrain": "3.0L Inline-6 Mild Hybrid (Diesel / Petrol), 8-Speed AT, xDrive AWD",
+      "mileage": "11.29 kmpl (Petrol) – 14.31 kmpl (Diesel) (ARAI)",
+      "images": {
+        "exterior_url": "https://stimg.cardekho.com/images/cms/carnewsimages/editorimages/6602d4da84e3c.jpg",
+        "source_page_url": "https://www.cardekho.com/bmw/x7"
+      },
+      "variants": [
+        {
+          "name": "xDrive40d DPE 7 Seater (Diesel)",
+          "ex_showroom_inr": 13220000,
+          "ex_showroom_formatted": "₹1.32 Cr",
+          "on_road_karnataka_inr": 16324548,
+          "on_road_karnataka_formatted": "₹1.63 Cr",
+          "rto_karnataka_inr": 2430600,
+          "mileage": "14.31 kmpl"
+        },
+        {
+          "name": "xDrive40i M Sport (Petrol)",
+          "ex_showroom_inr": 13490000,
+          "ex_showroom_formatted": "₹1.35 Cr",
+          "on_road_karnataka_inr": 16656260,
+          "on_road_karnataka_formatted": "₹1.67 Cr",
+          "rto_karnataka_inr": 2479200,
+          "mileage": "11.29 kmpl"
+        },
+        {
+          "name": "xDrive40d M Sport (Diesel)",
+          "ex_showroom_inr": 13860000,
+          "ex_showroom_formatted": "₹1.39 Cr",
+          "on_road_karnataka_inr": 17110828,
+          "on_road_karnataka_formatted": "₹1.71 Cr",
+          "rto_karnataka_inr": 2545800,
+          "mileage": "14.31 kmpl"
+        }
+      ],
+      "key_features": [
+        "Adaptive two-axle air suspension with ride-height adjustment",
+        "BMW Curved Display with iDrive & gesture control",
+        "Sky Lounge illuminated panoramic glass roof",
+        "Soft-close doors & hands-free powered split tailgate",
+        "21-inch M light-alloy wheels & M Sport brakes",
+        "Ventilated/heated electrically adjustable seats & ADAS"
+      ],
+      "color_variants": [
+        "Carbon Black Metallic",
+        "Mineral White Metallic",
+        "Dravit Grey Metallic",
+        "BMW Individual Tanzanite Blue Metallic",
+        "Black Sapphire Metallic",
+        "Sparkling Copper Grey Metallic"
+      ]
+    },
+    {
+      "id": 3,
+      "brand": "Mercedes-Benz",
+      "model": "GLS",
+      "segment": "Full-Size Luxury SUV",
+      "powertrain": "3.0L Inline-6 48V Mild Hybrid (Petrol / Diesel), 9-Speed AT, 4MATIC AWD",
+      "mileage": "12.0 kmpl (ARAI); ~10 kmpl user-reported (Diesel)",
+      "images": {
+        "exterior_url": "https://stimg.cardekho.com/images/carexteriorimages/930x620/Mercedes-Benz/GLS/13577/1779433207341/front-left-side-47.jpg",
+        "source_page_url": "https://www.cardekho.com/mercedes-benz/gls"
+      },
+      "variants": [
+        {
+          "name": "GLS 450 4MATIC AMG Line (Petrol)",
+          "ex_showroom_inr": 13750000,
+          "ex_showroom_formatted": "₹1.38 Cr",
+          "on_road_karnataka_inr": 16975686,
+          "on_road_karnataka_formatted": "₹1.70 Cr",
+          "rto_karnataka_inr": 2526000
+        },
+        {
+          "name": "GLS 450d 4MATIC AMG Line (Diesel)",
+          "ex_showroom_inr": 13970000,
+          "ex_showroom_formatted": "₹1.40 Cr",
+          "on_road_karnataka_inr": 17245970,
+          "on_road_karnataka_formatted": "₹1.72 Cr"
+        },
+        {
+          "name": "GLS 450 4MATIC Night Edition (Petrol)",
+          "ex_showroom_inr": 14050000,
+          "ex_showroom_formatted": "₹1.41 Cr",
+          "on_road_karnataka_inr": 17344255,
+          "on_road_karnataka_formatted": "₹1.73 Cr"
+        },
+        {
+          "name": "GLS 450d 4MATIC Night Edition (Diesel)",
+          "ex_showroom_inr": 14270000,
+          "ex_showroom_formatted": "₹1.43 Cr",
+          "on_road_karnataka_inr": 17615000,
+          "on_road_karnataka_formatted": "₹1.76 Cr"
+        }
+      ],
+      "key_features": [
+        "AIRMATIC air suspension with adaptive damping",
+        "Five-zone automatic climate control with air purifier",
+        "MBUX dual-screen infotainment with voice assistant & Transparent Bonnet",
+        "Burmester surround sound system & rear MBUX tablet",
+        "9 airbags & Active Brake Assist ADAS",
+        "7-seater cabin with electrically foldable second & third rows"
+      ],
+      "color_variants": [
+        "Polar White",
+        "Obsidian Black",
+        "High-Tech Silver",
+        "Sodalite Blue",
+        "Selenite Grey",
+        "Alpine Grey"
+      ]
+    },
+    {
+      "id": 4,
+      "brand": "Porsche",
+      "model": "Cayenne (SUV, Coupe & Electric)",
+      "segment": "Performance Luxury SUV",
+      "powertrain": "3.0L V6 Turbo / 4.0L V8 Twin-Turbo Petrol (8-Speed AT) or Dual-Motor EV, AWD",
+      "mileage": "8.9 – 10.8 kmpl (Petrol); Electric variants available",
+      "images": {
+        "exterior_url": "https://a.storyblok.com/f/322327/6560x3360/1ce706ed9f/cayenne-gts-coupe-driving-desktop.jpg/m/1536x768/smart/filters:format(webp)",
+        "source_page_url": "https://www.porsche.com/middle-east/_india_/models/cayenne/"
+      },
+      "variants": [
+        {
+          "name": "Cayenne Base (3.0L V6 Petrol)",
+          "ex_showroom_inr": 15118000,
+          "ex_showroom_formatted": "₹1.51 Cr",
+          "on_road_karnataka_inr": 18656359,
+          "on_road_karnataka_formatted": "₹1.87 Cr",
+          "rto_karnataka_inr": 2772240
+        },
+        {
+          "name": "Cayenne Coupe Base (3.0L V6 Petrol)",
+          "ex_showroom_inr": 15737000,
+          "ex_showroom_formatted": "₹1.57 Cr",
+          "on_road_karnataka_inr": 19416839,
+          "on_road_karnataka_formatted": "₹1.94 Cr",
+          "rto_karnataka_inr": 2883660
+        },
+        {
+          "name": "Cayenne Electric Base (436 bhp EV)",
+          "ex_showroom_inr": 17727000,
+          "ex_showroom_formatted": "₹1.77 Cr",
+          "on_road_karnataka_inr": 20439216,
+          "on_road_karnataka_formatted": "₹2.04 Cr",
+          "rto_karnataka_inr": 1823700
+        },
+        {
+          "name": "Cayenne Black Edition (3.0L V6 Petrol)",
+          "ex_showroom_inr": 18303000,
+          "ex_showroom_formatted": "₹1.83 Cr",
+          "on_road_karnataka_inr": 22569331,
+          "on_road_karnataka_formatted": "₹2.26 Cr",
+          "rto_karnataka_inr": 3345540
+        },
+        {
+          "name": "Cayenne Coupe Black Edition (3.0L V6 Petrol)",
+          "ex_showroom_inr": 18995000,
+          "ex_showroom_formatted": "₹1.90 Cr",
+          "on_road_karnataka_inr": 23419496,
+          "on_road_karnataka_formatted": "₹2.34 Cr",
+          "rto_karnataka_inr": 3470100
+        },
+        {
+          "name": "Cayenne GTS Coupe (4.0L V8 Petrol)",
+          "ex_showroom_inr": 21261000,
+          "ex_showroom_formatted": "₹2.13 Cr",
+          "on_road_karnataka_inr": 26203418,
+          "on_road_karnataka_formatted": "₹2.62 Cr",
+          "rto_karnataka_inr": 3877980
+        },
+        {
+          "name": "Cayenne Electric Turbo (1140 bhp EV)",
+          "ex_showroom_inr": 22751000,
+          "ex_showroom_formatted": "₹2.28 Cr",
+          "on_road_karnataka_inr": 26209594,
+          "on_road_karnataka_formatted": "₹2.62 Cr",
+          "rto_karnataka_inr": 2326100
+        }
+      ],
+      "key_features": [
+        "Porsche Active Suspension Management (PASM) & adaptive air suspension",
+        "Curved 12.6-inch digital cockpit + 12.3-inch PCM + optional passenger display",
+        "HD-Matrix LED headlights",
+        "Four-zone automatic climate control & air quality system",
+        "10 airbags & 5-Star Euro NCAP safety rating",
+        "Sport Chrono package & optional rear-axle steering"
+      ],
+      "color_variants": [
+        "Carrara White Metallic",
+        "Chromite Black Metallic",
+        "Dolomite Silver Metallic",
+        "Black",
+        "Quartzite Grey Metallic",
+        "Algarve Blue Metallic",
+        "Carmine Red"
+      ]
+    },
+    {
+      "id": 5,
+      "brand": "BMW",
+      "model": "i7",
+      "segment": "Flagship Electric Luxury Sedan",
+      "powertrain": "112.5 kWh Dual-Motor Electric, AWD",
+      "mileage": "686 – 728 km/charge (WLTP claimed)",
+      "images": {
+        "exterior_url": "https://www.bmw.in/content/dam/bmw/common/all-models/7-series/sedan/2026/g70_lci_bev_opengraph-image.jpg",
+        "source_page_url": "https://www.bmw.in/en/all-models/7-series/sedan/bmw-i7-sedan.html"
+      },
+      "variants": [
+        {
+          "name": "i7 50 xDrive M Sport (449 bhp)",
+          "ex_showroom_inr": 19500000,
+          "ex_showroom_formatted": "₹1.95 Cr",
+          "on_road_karnataka_inr": 22475617,
+          "on_road_karnataka_formatted": "₹2.25 Cr",
+          "rto_karnataka_inr": 2001000
+        },
+        {
+          "name": "i7 M70 xDrive (671 bhp)",
+          "ex_showroom_inr": 26500000,
+          "ex_showroom_formatted": "₹2.65 Cr",
+          "on_road_karnataka_inr": 30515554,
+          "on_road_karnataka_formatted": "₹3.05 Cr",
+          "rto_karnataka_inr": 2701000
+        }
+      ],
+      "key_features": [
+        "31.3-inch 8K fold-down rear BMW Theatre Screen with streaming & gaming",
+        "14.6-inch passenger display & Panoramic Vision HUD",
+        "Automatic power-assisted doors & Executive Lounge reclining rear seats",
+        "Illuminated BMW Iconic Glow kidney grille & Crystal headlights",
+        "Bowers & Wilkins Diamond Surround Sound System",
+        "0-100 kmph in 3.8 seconds (M70 xDrive)"
+      ],
+      "color_variants": [
+        "Mineral White Metallic",
+        "Oxide Grey Metallic",
+        "M Carbon Black Metallic",
+        "BMW Individual Tanzanite Blue Metallic",
+        "Vancouver Green"
+      ]
+    },
+    {
+      "id": 6,
+      "brand": "Toyota",
+      "model": "Land Cruiser 300",
+      "segment": "Flagship Off-Road Luxury SUV",
+      "powertrain": "3.3L V6 Twin-Turbo Diesel (304 bhp / 700 Nm), 10-Speed AT, 4WD",
+      "mileage": "~11 – 14 kmpl (user-reported/indicative)",
+      "images": {
+        "exterior_url": "https://static3.toyotabharat.com/images/showroom/lc300/lc300-LX-EXT-B-1250x750.webp",
+        "source_page_url": "https://www.toyotabharat.com/showroom/lc300/"
+      },
+      "variants": [
+        {
+          "name": "ZX",
+          "ex_showroom_inr": 21775000,
+          "ex_showroom_formatted": "₹2.18 Cr",
+          "on_road_karnataka_inr": 27887593,
+          "on_road_karnataka_formatted": "₹2.79 Cr",
+          "rto_karnataka_inr": 4377645
+        },
+        {
+          "name": "GR-S",
+          "ex_showroom_inr": 22493300,
+          "ex_showroom_formatted": "₹2.25 Cr",
+          "on_road_karnataka_inr": 28820358,
+          "on_road_karnataka_formatted": "₹2.88 Cr",
+          "rto_karnataka_inr": 4521161
+        }
+      ],
+      "key_features": [
+        "Full-time 4WD with front, center & rear differential locks (GR-S)",
+        "E-KDSS (Electronic Kinetic Dynamic Suspension System)",
+        "Multi-Terrain Select, Crawl Control & Multi-Terrain Monitor",
+        "Heated & ventilated leather seats with 4-zone climate control",
+        "14-speaker JBL audio & 12.3-inch infotainment display",
+        "10 airbags & Toyota Safety Sense ADAS"
+      ],
+      "color_variants": [
+        "Precious White Pearl",
+        "Attitude Black"
+      ]
+    },
+    {
+      "id": 7,
+      "brand": "Mercedes-Benz",
+      "model": "S-Class",
+      "segment": "Flagship Luxury Sedan",
+      "powertrain": "3.0L Inline-6 Plug-in Hybrid (22 kWh Battery, 429–449 bhp), 9-Speed AT",
+      "mileage": "32.3 kmpl (combined PHEV) + 115 km electric-only range",
+      "images": {
+        "exterior_url": "https://www.mercedes-benz.co.in/content/dam/india/passengercars/models/s-class-long/Plugged-into-A-New-Era.jpg?im=Resize,width=1184",
+        "source_page_url": "https://www.mercedes-benz.co.in/passengercars/models/saloon-long/s-class/overview.html"
+      },
+      "variants": [
+        {
+          "name": "S 450e Launch Edition",
+          "ex_showroom_inr": 22000000,
+          "ex_showroom_formatted": "₹2.20 Cr",
+          "on_road_karnataka_inr": 27111326,
+          "on_road_karnataka_formatted": "₹2.71 Cr",
+          "rto_karnataka_inr": 4011000
+        },
+        {
+          "name": "S 450e MANUFAKTUR Edition",
+          "ex_showroom_inr": 23800000,
+          "ex_showroom_formatted": "₹2.38 Cr",
+          "on_road_karnataka_inr": 29322738,
+          "on_road_karnataka_formatted": "₹2.93 Cr",
+          "rto_karnataka_inr": 4335000
+        }
+      ],
+      "key_features": [
+        "15 airbags including world-first rear frontal passenger airbags",
+        "Full-width MBUX Superscreen with central & front passenger displays",
+        "Executive reclining rear seats with calf-rest & multi-contour massage",
+        "AIRMATIC air suspension & rear-axle steering",
+        "Tri-star LED headlamps & tail lamps with DIGITAL LIGHT",
+        "Active ambient lighting & Level 2 ADAS"
+      ],
+      "color_variants": [
+        "Emerald Green",
+        "Verde Silver",
+        "Obsidian Black",
+        "Opalite White Bright",
+        "Carneol Red Metallic",
+        "Silver Metallic",
+        "Chromite Black Metallic",
+        "Allanite Green Metallic",
+        "Velvet Brown"
+      ]
+    },
+    {
+      "id": 8,
+      "brand": "Porsche",
+      "model": "911",
+      "segment": "Iconic Sports Car / Coupe",
+      "powertrain": "3.0L–4.0L Flat-6 (Turbo / NA / T-Hybrid), 7/8-Speed PDK DCT, RWD/AWD",
+      "mileage": "8.9 – 10.6 kmpl (ARAI / user-reported)",
+      "images": {
+        "exterior_url": "https://a.storyblok.com/f/322327/5760x2850/bfd3b7659e/cz26w10ox0002-911-turbo-s-rear-desktop.jpg/m/2560x1440/smart/filters:format(webp)",
+        "source_page_url": "https://www.porsche.com/middle-east/_india_/models/911/911-turbo-models/911-turbo-s/"
+      },
+      "variants": [
+        {
+          "name": "911 Carrera (3.0L Twin-Turbo, 380 bhp)",
+          "ex_showroom_inr": 21129000,
+          "ex_showroom_formatted": "₹2.11 Cr",
+          "on_road_karnataka_inr": 26041248,
+          "on_road_karnataka_formatted": "₹2.60 Cr",
+          "rto_karnataka_inr": 3854220,
+          "mileage": "10.0 – 10.6 kmpl"
+        },
+        {
+          "name": "911 Carrera 4 GTS (AWD, 533 bhp)",
+          "ex_showroom_inr": 28214000,
+          "ex_showroom_formatted": "₹2.82 Cr",
+          "on_road_karnataka_inr": 34745612,
+          "on_road_karnataka_formatted": "₹3.47 Cr",
+          "rto_karnataka_inr": 5129520,
+          "mileage": "9.9 – 10.5 kmpl"
+        },
+        {
+          "name": "911 GT3 (4.0L NA Flat-6, 503 bhp)",
+          "ex_showroom_inr": 33260000,
+          "ex_showroom_formatted": "₹3.33 Cr",
+          "on_road_karnataka_inr": 40944938,
+          "on_road_karnataka_formatted": "₹4.09 Cr",
+          "rto_karnataka_inr": 6037800,
+          "mileage": "8.9 kmpl"
+        },
+        {
+          "name": "911 Turbo S (3.6L Turbo Hybrid AWD, 632+ bhp)",
+          "ex_showroom_inr": 38249000,
+          "ex_showroom_formatted": "₹3.82 Cr",
+          "on_road_karnataka_inr": 47074236,
+          "on_road_karnataka_formatted": "₹4.71 Cr",
+          "rto_karnataka_inr": 6935820,
+          "mileage": "9.5 kmpl"
+        }
+      ],
+      "key_features": [
+        "Iconic rear-engine flat-six layout with PDK dual-clutch transmission",
+        "Porsche Active Suspension Management (PASM) & rear-axle steering",
+        "Sport Chrono package with steering-wheel drive mode switch",
+        "HD-Matrix LED headlights & active aerodynamics (Turbo S / GT3)",
+        "Curved 12.6-inch all-digital driver display & Porsche Communication Management",
+        "Optional Porsche Ceramic Composite Brakes (PCCB) & front-axle lift"
+      ],
+      "color_variants": [
+        "Carmine Red",
+        "Guards Red",
+        "GT Silver Metallic",
+        "Jet Black Metallic",
+        "Aventurine Green Metallic",
+        "White",
+        "Gentian Blue Metallic",
+        "Ice Grey Metallic"
+      ]
+    },
+    {
+      "id": 9,
+      "brand": "Land Rover",
+      "model": "Range Rover",
+      "segment": "Ultra-Luxury SUV",
+      "powertrain": "3.0L Inline-6 (Diesel/Petrol) & 4.4L Twin-Turbo V8 Mild Hybrid, 8-Speed AT, AWD",
+      "mileage": "8.5 – 13.1 kmpl (variant dependent)",
+      "images": {
+        "exterior_url": "https://www.rangerover.com/content/dam/lrdx/global/non-nameplate/svo/L46024GL_303103207_22MYSV009_SUNSET_GOLD.jpg",
+        "source_page_url": "https://www.rangerover.com/en-gb/range-rover/sv.html"
+      },
+      "variants": [
+        {
+          "name": "HSE LWB 3.0 Diesel",
+          "ex_showroom_inr": 24000000,
+          "ex_showroom_formatted": "₹2.40 Cr",
+          "on_road_karnataka_inr": 29568450,
+          "on_road_karnataka_formatted": "₹2.96 Cr",
+          "rto_karnataka_inr": 4371000
+        },
+        {
+          "name": "Autobiography LWB 3.0 Petrol",
+          "ex_showroom_inr": 26500000,
+          "ex_showroom_formatted": "₹2.65 Cr",
+          "on_road_karnataka_inr": 32639856,
+          "on_road_karnataka_formatted": "₹3.26 Cr"
+        },
+        {
+          "name": "SV Ultra 4.4L Mild Hybrid Petrol",
+          "ex_showroom_inr": 38000000,
+          "ex_showroom_formatted": "₹3.80 Cr",
+          "on_road_karnataka_inr": 46768324,
+          "on_road_karnataka_formatted": "₹4.68 Cr",
+          "rto_karnataka_inr": 6891000
+        },
+        {
+          "name": "SV LWB 3.0L Mild Hybrid Diesel",
+          "ex_showroom_inr": 38304000,
+          "ex_showroom_formatted": "₹3.83 Cr",
+          "on_road_karnataka_inr": 47141807,
+          "on_road_karnataka_formatted": "₹4.71 Cr",
+          "rto_karnataka_inr": 6945720
+        },
+        {
+          "name": "SV LWB 4.4L Mild Hybrid Petrol",
+          "ex_showroom_inr": 42513333,
+          "ex_showroom_formatted": "₹4.25 Cr",
+          "on_road_karnataka_inr": 52313235,
+          "on_road_karnataka_formatted": "₹5.23 Cr",
+          "rto_karnataka_inr": 7703400
+        },
+        {
+          "name": "SV 4.4L Mild Hybrid Petrol Masara Edition",
+          "ex_showroom_inr": 46573333,
+          "ex_showroom_formatted": "₹4.66 Cr",
+          "on_road_karnataka_inr": 57301198,
+          "on_road_karnataka_formatted": "₹5.73 Cr",
+          "rto_karnataka_inr": 8434200
+        },
+        {
+          "name": "SV 4.4L Petrol Sawai Edition",
+          "ex_showroom_inr": 49000000,
+          "ex_showroom_formatted": "₹4.90 Cr",
+          "on_road_karnataka_inr": 60282510,
+          "on_road_karnataka_formatted": "₹6.03 Cr",
+          "rto_karnataka_inr": 8871000
+        }
+      ],
+      "key_features": [
+        "Electronic Air Suspension with Dynamic Response Pro & All-Wheel Steering",
+        "Meridian Signature Sound System with active noise cancellation",
+        "13.1-inch curved Pivi Pro touchscreen & dual rear entertainment screens",
+        "Executive Class Comfort Plus rear seats with deployable club table (SV)",
+        "Terrain Response 2 with 900 mm wading depth",
+        "Soft-close doors, pixel LED headlights & SV bespoke ceramic finishes"
+      ],
+      "color_variants": [
+        "Fuji White",
+        "Santorini Black",
+        "Eiger Grey",
+        "Portofino Blue",
+        "Lantau Bronze",
+        "Hakuba Silver",
+        "Belgravia Green",
+        "Deep Black",
+        "Deep Satin Blue",
+        "Amethyst Grey Purple",
+        "Warm Rose",
+        "Satin Gold",
+        "Soft-toned Blue"
+      ]
+    },
+    {
+      "id": 10,
+      "brand": "Aston Martin",
+      "model": "Vantage",
+      "segment": "British V8 Sports Car",
+      "powertrain": "4.0L Twin-Turbo V8 (670 bhp / 800 Nm), 8-Speed ZF AT, RWD",
+      "mileage": "~8.2 kmpl (WLTP indicative)",
+      "images": {
+        "exterior_url": "https://stimg.cardekho.com/images/carexteriorimages/930x620/Aston-Martin/Vantage/13726/1785903831369/front-left-side-47.jpg?tr=w-420",
+        "source_page_url": "https://www.cardekho.com/aston-martin/vantage/pictures"
+      },
+      "variants": [
+        {
+          "name": "Vantage Coupe",
+          "ex_showroom_inr": 31500000,
+          "ex_showroom_formatted": "₹3.15 Cr",
+          "on_road_karnataka_inr": 38782668,
+          "on_road_karnataka_formatted": "₹3.88 Cr",
+          "rto_karnataka_inr": 5721000
+        },
+        {
+          "name": "Vantage Roadster",
+          "ex_showroom_inr": 33500000,
+          "ex_showroom_formatted": "₹3.35 Cr",
+          "on_road_karnataka_inr": 41239793,
+          "on_road_karnataka_formatted": "₹4.12 Cr",
+          "rto_karnataka_inr": 6081000
+        }
+      ],
+      "key_features": [
+        "Hand-built 670 bhp 4.0L Twin-Turbo V8 with 325 kmph top speed",
+        "Bilstein DTX adaptive dampers & 50:50 weight distribution",
+        "Electronic Rear Differential (E-Diff) & Adjustable Traction Control",
+        "10.25-inch Pure Black touchscreen with tactile alloy switches",
+        "16-way electrically adjustable sports seats & Bowers & Wilkins audio",
+        "Optional carbon-ceramic braking system"
+      ],
+      "color_variants": [
+        "Aston Martin Racing Green",
+        "Jet Black",
+        "Quantum Silver",
+        "Malachite Green",
+        "Liquid Crimson",
+        "Neutron White",
+        "Plasma Blue",
+        "Cosmopolitan Yellow (17 factory shades + Q Bespoke)"
+      ]
+    },
+    {
+      "id": 11,
+      "brand": "Mercedes-Maybach",
+      "model": "S-Class",
+      "segment": "Chauffeur Ultra-Luxury Sedan",
+      "powertrain": "3.0L Inline-6 Plug-in Hybrid (21.96 kWh Battery, 577 bhp / 750 Nm), 9-Speed AT, AWD",
+      "mileage": "34.48 kmpl (ARAI combined PHEV)",
+      "images": {
+        "exterior_url": "https://www.mercedes-benz.com/assets/vehicles/mercedes-maybach/mercedes-maybach-s-class-z223/exterior/09-2026/mercedes-maybach-s-class-exterior-and-woman-side-view-master16x9.jpg",
+        "source_page_url": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/"
+      },
+      "variants": [
+        {
+          "name": "Maybach S 580e",
+          "ex_showroom_inr": 32000000,
+          "ex_showroom_formatted": "₹3.20 Cr",
+          "on_road_karnataka_inr": 39396950,
+          "on_road_karnataka_formatted": "₹3.94 Cr",
+          "rto_karnataka_inr": 5811000
+        }
+      ],
+      "key_features": [
+        "Extended 5.3m+ wheelbase with First-Class Rear Suite & calf-massage seats",
+        "Dual 13.1-inch rear passenger entertainment displays",
+        "Burmester 4D High-End Surround Sound with Active Road Noise Compensation",
+        "Electrically operated rear comfort doors & silver-plated champagne flutes option",
+        "Dedicated Maybach drive mode with E-ACTIVE BODY CONTROL suspension",
+        "Hand-finished dual-tone exterior paint options"
+      ],
+      "color_variants": [
+        "Emerald Green Metallic / Mojave Silver Metallic",
+        "Verde Silver Metallic",
+        "Opal White Bright / Verde Silver Metallic",
+        "High-Tech Silver Metallic / Selenite Grey Metallic",
+        "Obsidian Black Metallic / High-Tech Silver Metallic",
+        "Emerald Green Metallic",
+        "Nautical Blue Metallic / High-Tech Silver Metallic",
+        "Dark Olive Green Magno",
+        "Warm Grey Solid"
+      ]
+    },
+    {
+      "id": 12,
+      "brand": "Lamborghini",
+      "model": "Urus SE",
+      "segment": "Plug-in Hybrid Super SUV",
+      "powertrain": "4.0L Twin-Turbo V8 + Electric Motor PHEV (25.9 kWh, 789 bhp), 8-Speed AT, AWD",
+      "mileage": "7.0 kmpl (user-reported combined); ~60 km EV-only range",
+      "images": {
+        "exterior_url": "https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/history/history-urus/performante.jpg",
+        "source_page_url": "https://www.lamborghini.com/en-en/history/urus"
+      },
+      "variants": [
+        {
+          "name": "Urus SE 4WD",
+          "ex_showroom_inr": 44741259,
+          "ex_showroom_formatted": "₹4.47 Cr",
+          "on_road_karnataka_inr": 55050380,
+          "on_road_karnataka_formatted": "₹5.51 Cr",
+          "rto_karnataka_inr": 8104426
+        }
+      ],
+      "key_features": [
+        "789 bhp combined PHEV output with 312 kmph top speed",
+        "11 combined driving & hybrid modes (Strada, Sport, Corsa, Neve, Sabbia, Terra + EV/Hybrid/Performance/Recharge)",
+        "Adaptive pneumatic air suspension with active roll stabilization & rear-wheel steering",
+        "Carbon-ceramic brakes & electronic torque-vectoring transfer case",
+        "Dual 12.3-inch cockpit & HMI touchscreens with telemetry",
+        "8 airbags & Forward Collision Warning with AEB"
+      ],
+      "color_variants": [
+        "Bianco Icarus",
+        "Bianco Monocerus",
+        "Giallo Inti",
+        "Oro Elios",
+        "Arancio Borealis",
+        "Blu Astraeus",
+        "Nero Noctis",
+        "Verde Selvans (32 standard shades + Ad Personam bespoke)"
+      ]
+    },
+    {
+      "id": 13,
+      "brand": "McLaren",
+      "model": "750S",
+      "segment": "Lightweight V8 Supercar",
+      "powertrain": "4.0L Twin-Turbo V8 (740 bhp / 800 Nm), 7-Speed DCT, RWD",
+      "mileage": "8.0 kmpl (user-reported); ~12 kmpl claimed",
+      "images": {
+        "exterior_url": "https://cms-assets-production.mclaren.com/6268/mclaren-750s-pure-engagement-desktop.webp",
+        "source_page_url": "https://www.mclaren.com/cars/uk_en/750s"
+      },
+      "variants": [
+        {
+          "name": "750S Coupe",
+          "ex_showroom_inr": 55905405,
+          "ex_showroom_formatted": "₹5.59 Cr",
+          "on_road_karnataka_inr": 68766231,
+          "on_road_karnataka_formatted": "₹6.88 Cr",
+          "rto_karnataka_inr": 10113973
+        },
+        {
+          "name": "750S Spider",
+          "ex_showroom_inr": 55905405,
+          "ex_showroom_formatted": "₹5.59 Cr",
+          "on_road_karnataka_inr": 68766231,
+          "on_road_karnataka_formatted": "₹6.88 Cr",
+          "rto_karnataka_inr": 10113973
+        }
+      ],
+      "key_features": [
+        "Monocage II carbon-fibre monocoque tub (1,389 kg kerb weight)",
+        "Proactive Chassis Control III linked-hydraulic adaptive suspension",
+        "Electro-hydraulic steering & Variable Drift Control",
+        "Active rear airbrake wing & centre-exit stainless steel exhaust",
+        "4-second high-speed vehicle nose-lift system",
+        "Dihedral doors, Apple CarPlay & Bowers & Wilkins audio"
+      ],
+      "color_variants": [
+        "McLaren Orange",
+        "Indy Orange",
+        "Monaco White",
+        "Silica White",
+        "Onyx Black",
+        "Le Mans Grey",
+        "Anthracite",
+        "MSO Bespoke Palette (8 standard colours)"
+      ]
+    },
+    {
+      "id": 14,
+      "brand": "Bentley",
+      "model": "Continental GT / GTC",
+      "segment": "Ultra-Luxury Grand Tourer",
+      "powertrain": "4.0L Twin-Turbo V8 / 6.0L Twin-Turbo W12, 8-Speed DCT, AWD",
+      "mileage": "6.38 kmpl (W12) – 12.9 kmpl (V8) (ARAI)",
+      "images": {
+        "exterior_url": "https://uploads.audi.com/system/production/media/124930/images/42f4de310233d239de64a33367a5c95263b75c1c/A242819_web_2880.jpg?1719330869",
+        "source_page_url": "https://www.audi.com/en/media-releases/the-new-continental-gt-speed-redefining-the-definitive-grand-tourer-16067"
+      },
+      "variants": [
+        {
+          "name": "Continental GT V8",
+          "ex_showroom_inr": 52293400,
+          "ex_showroom_formatted": "₹5.23 Cr",
+          "on_road_karnataka_inr": 64320000,
+          "on_road_karnataka_formatted": "~₹6.43 Cr (est.)"
+        },
+        {
+          "name": "Continental GTC V8",
+          "ex_showroom_inr": 57618100,
+          "ex_showroom_formatted": "₹5.76 Cr",
+          "on_road_karnataka_inr": 70870000,
+          "on_road_karnataka_formatted": "~₹7.09 Cr (est.)"
+        },
+        {
+          "name": "Continental GT S V8",
+          "ex_showroom_inr": 58860400,
+          "ex_showroom_formatted": "₹5.89 Cr",
+          "on_road_karnataka_inr": 72395000,
+          "on_road_karnataka_formatted": "~₹7.24 Cr (est.)"
+        },
+        {
+          "name": "Continental GT Azure V8",
+          "ex_showroom_inr": 63028664,
+          "ex_showroom_formatted": "₹6.30 Cr",
+          "on_road_karnataka_inr": 77520000,
+          "on_road_karnataka_formatted": "~₹7.75 Cr (est.)"
+        },
+        {
+          "name": "Continental GT Speed (W12)",
+          "ex_showroom_inr": 64596706,
+          "ex_showroom_formatted": "₹6.46 Cr",
+          "on_road_karnataka_inr": 79450000,
+          "on_road_karnataka_formatted": "~₹7.95 Cr (est.)"
+        },
+        {
+          "name": "Continental GT Mulliner W12",
+          "ex_showroom_inr": 79490219,
+          "ex_showroom_formatted": "₹7.95 Cr",
+          "on_road_karnataka_inr": 97760000,
+          "on_road_karnataka_formatted": "~₹9.78 Cr (est.)"
+        },
+        {
+          "name": "Continental GTC Mulliner W12",
+          "ex_showroom_inr": 84500000,
+          "ex_showroom_formatted": "₹8.45 Cr",
+          "on_road_karnataka_inr": 103930000,
+          "on_road_karnataka_formatted": "~₹10.39 Cr (est.)"
+        }
+      ],
+      "key_features": [
+        "Signature Bentley Rotating Display (12.3-inch screen / 3 analog dials / veneer)",
+        "48V Bentley Dynamic Ride active anti-roll control & 3-chamber air suspension",
+        "All-Wheel Steering & electronic limited-slip differential (Speed)",
+        "Hand-crafted diamond-in-diamond quilted leather & Mulliner veneers",
+        "Optional Naim for Bentley 18-speaker 2,200W audio system",
+        "Tailored insulated fabric convertible roof (GTC)"
+      ],
+      "color_variants": [
+        "Radium Mulliner",
+        "Old English White Solid Mulliner",
+        "Monaco Yellow Solid Mulliner",
+        "Khamun Mulliner",
+        "Gravity Grey",
+        "Beluga",
+        "Glacier White",
+        "Onyx (12 standard + Mulliner bespoke)"
+      ]
+    },
+    {
+      "id": 15,
+      "brand": "Aston Martin",
+      "model": "Vanquish",
+      "segment": "Flagship V12 Grand Tourer",
+      "powertrain": "5.2L Twin-Turbo V12 (835 bhp / 1,000 Nm), 8-Speed ZF AT, RWD",
+      "mileage": "~7.3 kmpl (WLTP indicative)",
+      "images": {
+        "exterior_url": "https://www.astonmartin.com/-/media/models---vanquish/june-2026-refresh/vanquish-hero-desktop-2.jpg?mw=1920&rev=35c1964b346342c5811dd06db968ae97&hash=C33ED17E841A578A40A5CB0814063E4D",
+        "source_page_url": "https://www.astonmartin.com/en/models/vanquish"
+      },
+      "variants": [
+        {
+          "name": "Vanquish Coupe",
+          "ex_showroom_inr": 64000000,
+          "ex_showroom_formatted": "₹6.40 Cr",
+          "on_road_karnataka_inr": 78700000,
+          "on_road_karnataka_formatted": "₹7.87 Cr"
+        },
+        {
+          "name": "Vanquish Volante (Convertible)",
+          "ex_showroom_inr": 69000000,
+          "ex_showroom_formatted": "₹6.90 Cr",
+          "on_road_karnataka_inr": 84900000,
+          "on_road_karnataka_formatted": "₹8.49 Cr"
+        }
+      ],
+      "key_features": [
+        "5.2L Twin-Turbo V12 producing 835 bhp and 1,000 Nm torque",
+        "Full carbon-fibre body panels & bonded aluminium structure",
+        "Bilstein DTX adaptive dampers & electronic rear differential",
+        "Standard Carbon Ceramic Brakes & bespoke Pirelli P Zero tyres",
+        "16-way power leather seats & panoramic glass roof (Coupe)",
+        "10.25-inch infotainment & 15-speaker Bowers & Wilkins surround sound"
+      ],
+      "color_variants": [
+        "Aluminite Silver",
+        "Jet Black",
+        "Aston Martin Racing Green",
+        "Supernova Red",
+        "Lunar White",
+        "Minotaur Green",
+        "Xenon Grey (11 factory shades + Q Bespoke)"
+      ]
+    },
+    {
+      "id": 16,
+      "brand": "Rolls-Royce",
+      "model": "Spectre",
+      "segment": "Ultra-Luxury Electric Super Coupe",
+      "powertrain": "102 kWh Dual-Motor Electric (577–650 bhp / 900–1,075 Nm), AWD",
+      "mileage": "530 km/charge (WLTP claimed)",
+      "images": {
+        "exterior_url": "https://asset.autocarindia.com/static/news/images/20260603_091835_14a2a804.jpg?w=728&q=75&fm=auto",
+        "source_page_url": "https://www.autocarindia.com/car-news/rolls-royce-spectre-series-ii-debuts-with-more-range-and-power-439872"
+      },
+      "variants": [
+        {
+          "name": "Spectre Coupe (577 bhp)",
+          "ex_showroom_inr": 75000000,
+          "ex_showroom_formatted": "₹7.50 Cr",
+          "on_road_karnataka_inr": 86220831,
+          "on_road_karnataka_formatted": "₹8.62 Cr",
+          "rto_karnataka_inr": 7551000
+        },
+        {
+          "name": "Spectre Black Badge (650 bhp)",
+          "ex_showroom_inr": 95000000,
+          "ex_showroom_formatted": "₹9.50 Cr",
+          "on_road_karnataka_inr": 109192079,
+          "on_road_karnataka_formatted": "₹10.92 Cr",
+          "rto_karnataka_inr": 9551000
+        }
+      ],
+      "key_features": [
+        "Planar Suspension System delivering signature 'Magic Carpet Ride'",
+        "Starlight Doors (4,796 illuminated perforations) & Starlight Headliner",
+        "Widest illuminated Pantheon Grille & aero-tuned Spirit of Ecstasy",
+        "Rear-hinged power-assisted coach doors & four-wheel steering",
+        "SPIRIT digital luxury architecture & Bespoke 18-speaker audio",
+        "Infinity Mode & Spirited Mode (Black Badge)"
+      ],
+      "color_variants": [
+        "English White",
+        "Arctic White",
+        "Tempest Grey",
+        "Jubilee Silver",
+        "Anthracite",
+        "Contrast Tungsten",
+        "Graphite",
+        "Iguazu Blue",
+        "Salamanca Blue",
+        "Midnight Sapphire",
+        "Black Diamond",
+        "Chartreuse",
+        "Scala Red",
+        "Bohemian Red",
+        "Dark Emerald"
+      ]
+    },
+    {
+      "id": 17,
+      "brand": "Ferrari",
+      "model": "12Cilindri",
+      "segment": "Naturally Aspirated V12 Grand Tourer",
+      "powertrain": "6.5L Naturally Aspirated V12 (830 hp / 678 Nm), 8-Speed DCT, RWD",
+      "mileage": "6.45 kmpl (WLTP claimed)",
+      "images": {
+        "exterior_url": "https://m.atcdn.co.uk/ect/media/w600/e6482e0a13c249088e262e57bdac4c46.jpg",
+        "source_page_url": "https://www.autotrader.co.uk/content/news/new-ferrari-12cilindri-coming-soon-specs-price-and-release-info"
+      },
+      "variants": [
+        {
+          "name": "12Cilindri Coupe",
+          "ex_showroom_inr": 85000000,
+          "ex_showroom_formatted": "₹8.50 Cr",
+          "on_road_karnataka_inr": 104550000,
+          "on_road_karnataka_formatted": "~₹10.46 Cr (est.)"
+        },
+        {
+          "name": "12Cilindri Spider",
+          "ex_showroom_inr": 91500000,
+          "ex_showroom_formatted": "₹9.15 Cr",
+          "on_road_karnataka_inr": 112545000,
+          "on_road_karnataka_formatted": "~₹11.25 Cr (est.)"
+        }
+      ],
+      "key_features": [
+        "6.5L naturally aspirated V12 revving to 9,500 rpm (0-100 kmph in 2.9s, >340 kmph)",
+        "Active rear aerodynamic flaps integrated into rear deck",
+        "4-Wheel Independent Steering & Side Slip Control 8.0 with brake-by-wire",
+        "Triple-display HMI (15.6-inch driver, 10.25-inch central, 8.8-inch passenger)",
+        "Fixed tinted glass roof (Coupe) or 14-second retractable hardtop (Spider)",
+        "Optional 15-speaker 1,600W Burmester audio & adaptive cruise control"
+      ],
+      "color_variants": [
+        "Rosso Imola",
+        "Rosso Corsa",
+        "Giallo Montecarlo",
+        "Bianco Artico",
+        "Celeste Trevi",
+        "Blu Corsa",
+        "Argento Nurburgring"
+      ]
+    },
+    {
+      "id": 18,
+      "brand": "Lamborghini",
+      "model": "Revuelto",
+      "segment": "V12 Plug-in Hybrid Flagship Supercar",
+      "powertrain": "6.5L Naturally Aspirated V12 + 3 Electric Motors PHEV (1,001 bhp), 8-Speed DCT, AWD",
+      "mileage": "8.4 kmpl (combined PHEV); ~10 km pure EV stealth mode",
+      "images": {
+        "exterior_url": "https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/facelift_2019/model_detail/revuelto/og.jpg",
+        "source_page_url": "https://www.lamborghini.com/en-en/models/revuelto-models/revuelto"
+      },
+      "variants": [
+        {
+          "name": "Revuelto Standard",
+          "ex_showroom_inr": 87034965,
+          "ex_showroom_formatted": "₹8.70 Cr",
+          "on_road_karnataka_inr": 107010838,
+          "on_road_karnataka_formatted": "₹10.70 Cr",
+          "rto_karnataka_inr": 15717294
+        }
+      ],
+      "key_features": [
+        "1,001 bhp HPEV (High Performance Electrified Vehicle) V12 powertrain (0-100 kmph in 2.5s)",
+        "Full carbon-fibre 'monofuselage' chassis & iconic scissor doors",
+        "Electric torque-vectoring front e-axle & rear-wheel steering",
+        "13 drive modes including zero-emission Città (EV) & Corsa track modes",
+        "Triple-screen cockpit (12.3-inch cluster, 8.4-inch vertical display, 9.1-inch passenger)",
+        "Active rear wing & carbon-ceramic brakes"
+      ],
+      "color_variants": [
+        "Arancio Apodis",
+        "Verde Scandal",
+        "Giallo Inti",
+        "Bianco Monocerus",
+        "Nero Aldebaran",
+        "Blu Cepheus",
+        "Grigio Acheso",
+        "Rosso Mars (16 standard shades + Ad Personam 400+ shades)"
+      ]
+    },
+    {
+      "id": 19,
+      "brand": "Ferrari",
+      "model": "Purosangue",
+      "segment": "V12 Ultra-Luxury Performance SUV",
+      "powertrain": "6.5L Naturally Aspirated V12 (715 bhp / 716 Nm), 8-Speed DCT, 4RM-S AWD",
+      "mileage": "9.0 kmpl (user-reported); ~5.8 kmpl WLTP",
+      "images": {
+        "exterior_url": "https://cdn.ferrari.com/cms/network/media/img/resize/631b55bb9ba7b26ce62de2e7?",
+        "source_page_url": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue"
+      },
+      "variants": [
+        {
+          "name": "Purosangue V12",
+          "ex_showroom_inr": 99324324,
+          "ex_showroom_formatted": "₹9.93 Cr",
+          "on_road_karnataka_inr": 122109080,
+          "on_road_karnataka_formatted": "₹12.21 Cr",
+          "rto_karnataka_inr": 17929376
+        }
+      ],
+      "key_features": [
+        "First four-door, four-seater Ferrari with rear-hinged electric Welcome Doors",
+        "6.5L naturally aspirated V12 with 310 kmph top speed",
+        "Ferrari Active Suspension Technology (Multimatic TrueActive Spool Valve dampers)",
+        "Four individual deeply bolstered heated/massage bucket seats",
+        "Standard carbon-fibre roof (optional electrochromic glass roof)",
+        "Dual-cockpit cabin with 10.2-inch passenger screen & Burmester 3D High-End audio"
+      ],
+      "color_variants": [
+        "Bianco Italia",
+        "Blu Corsa",
+        "Rosso Portofino",
+        "Nero Purosangue",
+        "Grigio Titanio Metallizzato",
+        "Argento Nurburgring",
+        "Rosso Corsa",
+        "Giallo Modena"
+      ]
+    },
+    {
+      "id": 20,
+      "brand": "Rolls-Royce",
+      "model": "Cullinan Series II",
+      "segment": "Flagship V12 Ultra-Luxury SUV",
+      "powertrain": "6.75L Twin-Turbo V12 (563–600 bhp / 850–900 Nm), 8-Speed AT, AWD",
+      "mileage": "6.2 – 6.6 kmpl (ARAI/WLTP claimed)",
+      "images": {
+        "exterior_url": "https://www.rollsroycelongisland.com/imagetag/3932/24/l/New-2026-Rolls-Royce-Cullinan-Series-II-1755068431.jpg",
+        "source_page_url": "https://www.rollsroycelongisland.com/2026-rolls-royce-cullinan-series-ii-c-3932/"
+      },
+      "variants": [
+        {
+          "name": "Cullinan Series II (563 bhp)",
+          "ex_showroom_inr": 105000000,
+          "ex_showroom_formatted": "₹10.50 Cr",
+          "on_road_karnataka_inr": 129150000,
+          "on_road_karnataka_formatted": "~₹12.92 Cr (est.)"
+        },
+        {
+          "name": "Cullinan Black Badge Series II (600 bhp)",
+          "ex_showroom_inr": 122500000,
+          "ex_showroom_formatted": "₹12.25 Cr",
+          "on_road_karnataka_inr": 150800000,
+          "on_road_karnataka_formatted": "₹15.08 Cr"
+        }
+      ],
+      "key_features": [
+        "6.75L Twin-Turbo V12 with Flagbearer camera-scanned air suspension",
+        "Full-width glass dashboard fascia with Illuminated Fascia & Spirit of Ecstasy Clock Cabinet",
+        "Illuminated Pantheon Grille & rear-hinged power coach doors",
+        "Starlight Headliner, rear theatre screens & champagne cooler console",
+        "Darkened exterior chrome, technical carbon weave & Low Mode (Black Badge)",
+        "Optional tailgate Viewing Suite & bespoke interior customization"
+      ],
+      "color_variants": [
+        "Midnight Blue",
+        "Diamond Black",
+        "Salamanca Blue",
+        "Jubilee Silver",
+        "Darkest Tungsten",
+        "Scala Red",
+        "Anthracite",
+        "Bohemian Red",
+        "Arctic White",
+        "Silver",
+        "English White (plus infinite Bespoke colours)"
+      ]
+    }
+  ]
+}

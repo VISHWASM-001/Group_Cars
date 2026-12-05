@@ -31,9 +31,33 @@
         return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
-    async function fetchWikipediaImage(title) {
+    const RESOLVED_CACHE_STORAGE_KEY = "group_cars_resolved_images_v1";
+
+    function readResolvedHeroUrl(car) {
+        try {
+            if (typeof sessionStorage === "undefined") return null;
+            const cache = JSON.parse(sessionStorage.getItem(RESOLVED_CACHE_STORAGE_KEY) || "{}");
+            const cached = cache[`hero:${car.slug || car.name}`];
+            return typeof cached === "string" && cached ? cached : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function persistResolvedHeroUrl(car, url) {
+        try {
+            if (typeof sessionStorage === "undefined") return;
+            const cache = JSON.parse(sessionStorage.getItem(RESOLVED_CACHE_STORAGE_KEY) || "{}");
+            cache[`hero:${car.slug || car.name}`] = url;
+            sessionStorage.setItem(RESOLVED_CACHE_STORAGE_KEY, JSON.stringify(cache));
+        } catch {
+            // Ignore storage write failures
+        }
+    }
+
+    async function fetchWikipediaImage(title, width = 960) {
         if (!title) return null;
-        const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=1400&format=json&origin=*`;
+        const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=${width}&format=json&origin=*`;
         const response = await fetch(url);
         if (!response.ok) return null;
         const data = await response.json();
@@ -43,9 +67,9 @@
         return firstPage?.thumbnail?.source || null;
     }
 
-    async function fetchCommonsSearchImage(query) {
+    async function fetchCommonsSearchImage(query, width = 960) {
         if (!query) return null;
-        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=1400&format=json&origin=*`;
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=${width}&format=json&origin=*`;
         const response = await fetch(url);
         if (!response.ok) return null;
         const data = await response.json();
@@ -61,14 +85,26 @@
         return null;
     }
 
-    function attachHeroImage(img, car) {
+    function attachHeroImage(img, car, onReady) {
         img.alt = car.name;
         img.referrerPolicy = "no-referrer";
+        img.decoding = "async";
+        img.loading = "eager";
+        img.fetchPriority = "high";
 
         let stage = 0;
-        img.addEventListener("load", () => {
+        let settled = false;
+        const handleLoad = () => {
+            if (settled) return;
+            settled = true;
             img.classList.add("loaded");
-        });
+            if (stage > 0) {
+                persistResolvedHeroUrl(car, img.currentSrc || img.src);
+            }
+            if (onReady) onReady();
+        };
+
+        img.addEventListener("load", handleLoad);
 
         img.addEventListener("error", async () => {
             stage += 1;
@@ -99,7 +135,10 @@
             img.src = buildOfflinePlaceholder(car);
         });
 
-        img.src = car.image;
+        img.src = readResolvedHeroUrl(car) || car.image;
+        if (img.complete && img.naturalWidth > 0) {
+            handleLoad();
+        }
     }
 
     function renderColors(colors) {
@@ -149,6 +188,11 @@
         el.classList.add("is-price-updating");
     }
 
+    function formatInr(amount) {
+        if (typeof amount !== "number" || !Number.isFinite(amount)) return "";
+        return `₹${amount.toLocaleString("en-IN")}`;
+    }
+
     function applySelectedVariant(car, info, variant) {
         if (!variant) return;
 
@@ -156,9 +200,9 @@
         const exShowroomEl = document.getElementById("carExShowroom");
         const exShowroomNoteEl = document.getElementById("carExShowroomNote");
         const onRoadEl = document.getElementById("carOnRoad");
+        const onRoadNoteEl = document.getElementById("carOnRoadNote");
         const mileageHeadingEl = document.getElementById("mileageHeadingLabel");
         const mileageSummaryEl = document.getElementById("carMileageSummary");
-        const highlightEl = document.getElementById("carVariantHighlight");
         const engineEl = document.getElementById("carEngine");
         const transEl = document.getElementById("carTransmission");
         const seatingEl = document.getElementById("carSeating");
@@ -171,11 +215,25 @@
             pulseElement(exShowroomEl);
         }
         if (exShowroomNoteEl) {
-            exShowroomNoteEl.textContent = `Ex-showroom price for ${car.model} ${variant.name} (${variant.fuel})`;
+            const exactEx = formatInr(variant.exShowroomInr);
+            exShowroomNoteEl.textContent = exactEx
+                ? `Ex-showroom price (${exactEx}) for ${car.model} ${variant.name} (${variant.fuel})`
+                : `Ex-showroom price for ${car.model} ${variant.name} (${variant.fuel})`;
         }
         if (onRoadEl) {
             onRoadEl.textContent = variant.onRoadBengaluru || "Varies by RTO";
             pulseElement(onRoadEl);
+        }
+        if (onRoadNoteEl) {
+            const exactOnRoad = formatInr(variant.onRoadInr);
+            const exactRto = formatInr(variant.rtoKarnatakaInr);
+            if (exactOnRoad && exactRto) {
+                onRoadNoteEl.textContent = `Karnataka (Bengaluru) on-road · ${exactOnRoad} (includes ${exactRto} Karnataka RTO road tax)`;
+            } else if (exactOnRoad) {
+                onRoadNoteEl.textContent = `Karnataka (Bengaluru) on-road · ${exactOnRoad} (includes estimated RTO road tax & insurance)`;
+            } else {
+                onRoadNoteEl.textContent = "Includes estimated Karnataka RTO road tax & comprehensive insurance";
+            }
         }
 
         const isElectric = car.category === "EV" || /^Electric/i.test(variant.fuel || "");
@@ -185,17 +243,44 @@
         if (mileageSummaryEl) {
             mileageSummaryEl.textContent = variant.mileage || "—";
         }
-        if (highlightEl) {
-            highlightEl.textContent = variant.highlight || "";
-        }
         if (engineEl) {
-            engineEl.textContent = variant.engine || "—";
+            engineEl.textContent = variant.engine || info.powertrain || "—";
         }
         if (transEl) {
             transEl.textContent = variant.transmission || "—";
         }
         if (seatingEl) {
             seatingEl.textContent = info.seating || "5 Seater";
+        }
+        renderKeyFeatures(info, variant);
+    }
+
+    function renderKeyFeatures(info, selectedVariant) {
+        const featuresSection = document.getElementById("keyFeaturesSection");
+        const featuresList = document.getElementById("keyFeaturesList");
+        if (!featuresSection || !featuresList) return;
+
+        const curatedFeatures = Array.isArray(info.keyFeatures) && info.keyFeatures.length > 0
+            ? info.keyFeatures
+            : null;
+        const variantFeatures = Array.isArray(info.variants)
+            ? Array.from(new Set([
+                selectedVariant?.highlight,
+                ...info.variants.map((item) => item?.highlight)
+            ].filter(Boolean)))
+            : [];
+        const features = curatedFeatures || variantFeatures;
+
+        featuresList.innerHTML = "";
+        if (features.length > 0) {
+            features.forEach((feature) => {
+                const li = document.createElement("li");
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+            featuresSection.hidden = false;
+        } else {
+            featuresSection.hidden = true;
         }
     }
 
@@ -209,6 +294,7 @@
 
         if (variants.length === 0) {
             if (countEl) countEl.textContent = "";
+            renderKeyFeatures(info);
             return;
         }
 
@@ -359,7 +445,15 @@
         nextLink.href = resolvePageHref("/car", `slug=${encodeURIComponent(nextCar.slug)}`);
         nextLink.textContent = `${nextCar.model} →`;
 
-        attachHeroImage(document.getElementById("carHeroImage"), car);
+        attachHeroImage(document.getElementById("carHeroImage"), car, () => {
+            if (typeof Image !== "function") return;
+            [nextCar, prevCar].forEach((adjacentCar) => {
+                const pre = new Image();
+                pre.referrerPolicy = "no-referrer";
+                pre.decoding = "async";
+                pre.src = readResolvedHeroUrl(adjacentCar) || adjacentCar.image;
+            });
+        });
 
         document.getElementById("carBrandLabel").textContent = car.brand;
         document.getElementById("carModelTitle").textContent = car.model;

@@ -12,7 +12,7 @@ const app = express();
 const allowedOrigins = getFrontendOrigins();
 const frontendDir = path.join(__dirname, "..", "frontend");
 const pageRoutes = {
-    "/": "login.html",
+    "/": "slideshow.html",
     "/login": "login.html",
     "/signup": "signup.html",
     "/cars": "slideshow.html",

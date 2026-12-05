@@ -95,4 +95,59 @@ test("navbar renders Hello greeting only for authenticated users", () => {
     assert.ok(!carDetailPage.navbarHtml.includes("navUserGreeting"));
     assert.ok(!carDetailPage.navbarHtml.includes("Logout"));
     assert.ok(!carDetailPage.navbarHtml.includes('href="/cars">Cars</a>'));
+
+    const guestRoot = runNavbar(null, "/");
+    assert.ok(guestRoot.navbarHtml.includes('href="/cars" class="active" aria-current="page">Cars</a>'));
+    assert.ok(guestRoot.navbarHtml.includes('class="logo-track"'));
+    assert.ok(guestRoot.navbarHtml.includes('logo-car-1') && guestRoot.navbarHtml.includes('logo-car-3'));
+    assert.ok(guestRoot.navbarHtml.includes('logo-wordmark'));
+});
+
+test("logout redirects to /cars instead of /login", async () => {
+    const logoutClickHandlers = [];
+    const redirects = [];
+    const navbarEl = {
+        innerHTML: "",
+        querySelector: () => null,
+        querySelectorAll: (sel) => {
+            if (sel === "[data-auth-logout]") {
+                return [{
+                    addEventListener: (type, fn) => {
+                        if (type === "click") logoutClickHandlers.push(fn);
+                    }
+                }];
+            }
+            return [];
+        }
+    };
+    const storage = new Map([["user", JSON.stringify({ id: "u1", username: "tejas" })]]);
+    const window = {
+        backend_url: "http://localhost:4000",
+        location: {
+            protocol: "https:",
+            pathname: "/cars",
+            replace: (target) => redirects.push(target)
+        },
+        fetch: async () => ({ ok: true })
+    };
+    const document = {
+        readyState: "complete",
+        getElementById: (id) => (id === "navbar" ? navbarEl : null)
+    };
+    const localStorage = {
+        getItem: (key) => storage.get(key) ?? null,
+        setItem: (key, val) => storage.set(key, val),
+        removeItem: (key) => storage.delete(key)
+    };
+
+    const sessionStorage = {
+        clear: () => {}
+    };
+
+    runInNewContext(navbarSource, { window, document, localStorage, sessionStorage, console });
+    assert.equal(logoutClickHandlers.length, 1);
+    logoutClickHandlers[0]();
+
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.deepEqual(redirects, ["/cars"]);
 });

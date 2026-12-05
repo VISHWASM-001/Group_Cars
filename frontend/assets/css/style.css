@@ -71,22 +71,234 @@ a {
 }
 
 .logo {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
     text-decoration: none;
+    white-space: nowrap;
+    padding: 2px 2px 3px;
+    transition: transform 240ms var(--ease-premium), filter 240ms ease;
+}
+
+.logo-track {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 16px;
+    margin-bottom: 1px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.logo-speedline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.16) 0%, rgba(79, 70, 229, 0.7) 40%, rgba(249, 115, 22, 0.85) 75%, rgba(13, 148, 136, 0.25) 100%);
+    background-size: 200% 100%;
+    animation: logoRoadPulse 1.8s linear infinite;
+}
+
+.logo-car {
+    position: absolute;
+    left: 0;
+    bottom: 1px;
+    display: inline-flex;
+    align-items: flex-end;
+    will-change: transform;
+    animation: logoConvoyRoll 5.4s cubic-bezier(0.36, 0.04, 0.64, 0.96) infinite;
+}
+
+.logo-car-1 {
+    animation-delay: 0s;
+}
+
+.logo-car-2 {
+    animation-delay: -1.8s;
+}
+
+.logo-car-3 {
+    animation-delay: -3.6s;
+}
+
+.logo-car svg {
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.16));
+    animation: logoSuspensionBounce 0.34s ease-in-out infinite alternate;
+}
+
+.logo-car .car-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: logoWheelSpin 0.42s linear infinite;
+}
+
+.logo-car .car-trail {
+    animation: logoTrailFlicker 0.28s ease-in-out infinite alternate;
+}
+
+.logo-car .car-headlight {
+    animation: logoHeadlightPulse 0.9s ease-in-out infinite alternate;
+}
+
+.logo-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.36em;
     font-family: var(--font-display);
     font-size: 16px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    white-space: nowrap;
-    background: var(--brand-gradient);
+    line-height: 1.05;
+    background: linear-gradient(110deg, #2563eb 0%, #4f46e5 30%, #f97316 58%, #0d9488 80%, #2563eb 100%);
+    background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    transition: opacity 180ms ease, transform 180ms ease;
+    animation: logoWordmarkSheen 3.6s linear infinite;
 }
 
-.logo:hover {
-    opacity: 0.88;
-    transform: translateY(-1px);
+.logo-word-group,
+.logo-word-cars {
+    display: inline-block;
+    transform-origin: center bottom;
+}
+
+.logo-word-group {
+    animation: logoWordDip 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation-delay: 0.28s;
+}
+
+.logo-word-cars {
+    animation: logoWordDip 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation-delay: 0.96s;
+}
+
+.logo:hover,
+.logo:focus-visible {
+    transform: translateY(-1px) scale(1.03);
+    filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.22));
+}
+
+.logo:hover .logo-car .car-wheel,
+.logo:focus-visible .logo-car .car-wheel {
+    animation-duration: 0.18s;
+}
+
+.logo:hover .logo-car svg,
+.logo:focus-visible .logo-car svg {
+    animation-duration: 0.18s;
+}
+
+.logo:hover .logo-speedline,
+.logo:focus-visible .logo-speedline {
+    animation-duration: 0.75s;
+}
+
+@keyframes logoConvoyRoll {
+    0% {
+        transform: translate3d(-40px, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    18% {
+        transform: translate3d(14px, -1px, 0) rotate(-3deg);
+    }
+    40% {
+        transform: translate3d(52px, -6.5px, 0) rotate(-7deg);
+    }
+    54% {
+        transform: translate3d(76px, 0.6px, 0) rotate(2.5deg);
+    }
+    70% {
+        transform: translate3d(102px, -1px, 0) rotate(-2deg);
+        opacity: 1;
+    }
+    88% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate3d(142px, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+@keyframes logoSuspensionBounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-0.9px);
+    }
+}
+
+@keyframes logoWheelSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes logoTrailFlicker {
+    from {
+        opacity: 0.45;
+        transform: scaleX(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1.15);
+    }
+}
+
+@keyframes logoHeadlightPulse {
+    from {
+        opacity: 0.7;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes logoRoadPulse {
+    from {
+        background-position: 0% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes logoWordmarkSheen {
+    from {
+        background-position: 0% center;
+    }
+    to {
+        background-position: -220% center;
+    }
+}
+
+@keyframes logoWordDip {
+    0%, 100% {
+        transform: translateY(0) scaleY(1);
+    }
+    18% {
+        transform: translateY(1.6px) scaleY(0.93) scaleX(1.03);
+    }
+    40% {
+        transform: translateY(-1px) scaleY(1.03);
+    }
+    62% {
+        transform: translateY(0) scaleY(1);
+    }
 }
 
 .topbar nav {
@@ -578,7 +790,16 @@ body.auth-session-prompt-active .auth-container {
         flex-wrap: wrap;
     }
 
-    .logo {
+    .logo-track {
+        height: 14px;
+    }
+
+    .logo-car svg {
+        width: 28px;
+        height: 12px;
+    }
+
+    .logo-wordmark {
         font-size: 13.5px;
         letter-spacing: 0.06em;
     }
@@ -625,14 +846,40 @@ body.auth-session-prompt-active .auth-container {
     .auth-content .form-group,
     .auth-content .main-button,
     .auth-footer,
-    .auth-session-dialog {
+    .auth-session-dialog,
+    .logo-speedline,
+    .logo-car,
+    .logo-car svg,
+    .logo-car .car-wheel,
+    .logo-car .car-trail,
+    .logo-car .car-headlight,
+    .logo-wordmark,
+    .logo-word-group,
+    .logo-word-cars {
         animation: none !important;
         filter: none !important;
     }
 
+    .logo-car {
+        opacity: 1 !important;
+    }
+
+    .logo-car-1 {
+        transform: translate3d(10px, 0, 0) !important;
+    }
+
+    .logo-car-2 {
+        transform: translate3d(48px, 0, 0) !important;
+    }
+
+    .logo-car-3 {
+        transform: translate3d(86px, 0, 0) !important;
+    }
+
     .auth-content .form-group input,
     .main-button,
-    .main-button::after {
+    .main-button::after,
+    .logo {
         transition: none !important;
     }
 }

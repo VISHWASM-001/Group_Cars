@@ -3,12 +3,26 @@
 
     /**
      * Builds a Wikimedia Commons Special:FilePath URL at the requested width.
+     * Uses Wikimedia's 960px standard cached thumbnail step by default for fast hero loading.
      * @param {string} fileName
-     * @param {number} [width=1400]
+     * @param {number} [width=960]
      * @returns {string}
      */
-    function commonsUrl(fileName, width = 1400) {
+    function commonsUrl(fileName, width = 960) {
         return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}?width=${width}`;
+    }
+
+    /**
+     * Derives a smaller standard thumbnail URL (500px) for grid cards without duplicating data entries.
+     * @param {string} url
+     * @param {number} [width=500]
+     * @returns {string}
+     */
+    function toThumbUrl(url, width = 500) {
+        if (typeof url === "string" && url.includes("commons.wikimedia.org/wiki/Special:FilePath/")) {
+            return url.replace(/([?&])width=\d+/, `$1width=${width}`);
+        }
+        return url;
     }
 
     /**
@@ -454,6 +468,208 @@
             fallbackImage: commonsUrl("MG_Comet_EV_side_view.jpg"),
             wikiTitle: "Wuling_Air_EV",
             searchQuery: "MG Comet EV"
+        },
+
+        // Premium Cars (20 — from premiumcars.json)
+        {
+            name: "Toyota Vellfire",
+            brand: "Toyota",
+            model: "Vellfire",
+            category: "Premium Cars",
+            image: "https://imgd.aeplcdn.com/1920x1080/n/cw/ec/154483/vellfire-exterior-right-front-three-quarter-4.png?isig=0&q=80&q=80",
+            fallbackImage: commonsUrl("Toyota_Vellfire_Z_Premier_(4BA-TAHA40W)_front.jpg"),
+            wikiTitle: "Toyota_Vellfire",
+            searchQuery: "Toyota Vellfire"
+        },
+        {
+            name: "BMW X7",
+            brand: "BMW",
+            model: "X7",
+            category: "Premium Cars",
+            image: "https://stimg.cardekho.com/images/cms/carnewsimages/editorimages/6602d4da84e3c.jpg",
+            fallbackImage: commonsUrl("BMW_X7_xDrive40i_M_Sport_(G07,_2023_facelift)_front.jpg"),
+            wikiTitle: "BMW_X7",
+            searchQuery: "BMW X7"
+        },
+        {
+            name: "Mercedes-Benz GLS",
+            brand: "Mercedes-Benz",
+            model: "GLS",
+            category: "Premium Cars",
+            image: "https://stimg.cardekho.com/images/carexteriorimages/930x620/Mercedes-Benz/GLS/13577/1779433207341/front-left-side-47.jpg",
+            fallbackImage: commonsUrl("Mercedes-Benz_X167_GLS_450_1X7A6702.jpg"),
+            wikiTitle: "Mercedes-Benz_GLS",
+            searchQuery: "Mercedes-Benz GLS"
+        },
+        {
+            name: "Porsche Cayenne (SUV, Coupe & Electric)",
+            brand: "Porsche",
+            model: "Cayenne (SUV, Coupe & Electric)",
+            category: "Premium Cars",
+            image: "https://a.storyblok.com/f/322327/6560x3360/1ce706ed9f/cayenne-gts-coupe-driving-desktop.jpg/m/1536x768/smart/filters:format(webp)",
+            fallbackImage: commonsUrl("Porsche_Cayenne_E-Hybrid_Coupe_(2023)_1X7A0202.jpg"),
+            wikiTitle: "Porsche_Cayenne",
+            searchQuery: "Porsche Cayenne"
+        },
+        {
+            name: "BMW i7",
+            brand: "BMW",
+            model: "i7",
+            category: "Premium Cars",
+            image: "https://www.bmw.in/content/dam/bmw/common/all-models/7-series/sedan/2026/g70_lci_bev_opengraph-image.jpg",
+            fallbackImage: commonsUrl("BMW_i7_xDrive60_(G70)_IMG_7941.jpg"),
+            wikiTitle: "BMW_7_Series_(G70)",
+            searchQuery: "BMW i7"
+        },
+        {
+            name: "Toyota Land Cruiser 300",
+            brand: "Toyota",
+            model: "Land Cruiser 300",
+            category: "Premium Cars",
+            image: "https://static3.toyotabharat.com/images/showroom/lc300/lc300-LX-EXT-B-1250x750.webp",
+            fallbackImage: commonsUrl("2022_Toyota_Land_Cruiser_300_GR-Sport_front.jpg"),
+            wikiTitle: "Toyota_Land_Cruiser",
+            searchQuery: "Toyota Land Cruiser 300"
+        },
+        {
+            name: "Mercedes-Benz S-Class",
+            brand: "Mercedes-Benz",
+            model: "S-Class",
+            category: "Premium Cars",
+            image: "https://www.mercedes-benz.co.in/content/dam/india/passengercars/models/s-class-long/Plugged-into-A-New-Era.jpg?im=Resize,width=1184",
+            fallbackImage: commonsUrl("Mercedes-Benz_W223_S_500_4MATIC_1X7A0204.jpg"),
+            wikiTitle: "Mercedes-Benz_S-Class_(W223)",
+            searchQuery: "Mercedes-Benz S-Class"
+        },
+        {
+            name: "Porsche 911",
+            brand: "Porsche",
+            model: "911",
+            category: "Premium Cars",
+            image: "https://a.storyblok.com/f/322327/5760x2850/bfd3b7659e/cz26w10ox0002-911-turbo-s-rear-desktop.jpg/m/2560x1440/smart/filters:format(webp)",
+            fallbackImage: commonsUrl("Porsche_992_Carrera_4S_IMG_4259.jpg"),
+            wikiTitle: "Porsche_911",
+            searchQuery: "Porsche 911"
+        },
+        {
+            name: "Land Rover Range Rover",
+            brand: "Land Rover",
+            model: "Range Rover",
+            category: "Premium Cars",
+            image: "https://www.rangerover.com/content/dam/lrdx/global/non-nameplate/svo/L46024GL_303103207_22MYSV009_SUNSET_GOLD.jpg",
+            fallbackImage: commonsUrl("2023_Land_Rover_Range_Rover_L460_Autobiography_front.jpg"),
+            wikiTitle: "Range_Rover_(L460)",
+            searchQuery: "Land Rover Range Rover L460"
+        },
+        {
+            name: "Aston Martin Vantage",
+            brand: "Aston Martin",
+            model: "Vantage",
+            category: "Premium Cars",
+            image: "https://stimg.cardekho.com/images/carexteriorimages/930x620/Aston-Martin/Vantage/13726/1785903831369/front-left-side-47.jpg?tr=w-420",
+            fallbackImage: commonsUrl("Aston_Martin_Vantage_(2024)_1X7A2390.jpg"),
+            wikiTitle: "Aston_Martin_Vantage_(2018)",
+            searchQuery: "Aston Martin Vantage 2024"
+        },
+        {
+            name: "Mercedes-Maybach S-Class",
+            brand: "Mercedes-Maybach",
+            model: "S-Class",
+            category: "Premium Cars",
+            image: "https://www.mercedes-benz.com/assets/vehicles/mercedes-maybach/mercedes-maybach-s-class-z223/exterior/09-2026/mercedes-maybach-s-class-exterior-and-woman-side-view-master16x9.jpg",
+            fallbackImage: commonsUrl("Mercedes-Maybach_Z223_S_680_1X7A0208.jpg"),
+            wikiTitle: "Mercedes-Maybach",
+            searchQuery: "Mercedes-Maybach S-Class Z223"
+        },
+        {
+            name: "Lamborghini Urus SE",
+            brand: "Lamborghini",
+            model: "Urus SE",
+            category: "Premium Cars",
+            image: "https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/history/history-urus/performante.jpg",
+            fallbackImage: commonsUrl("Lamborghini_Urus_SE_1X7A2301.jpg"),
+            wikiTitle: "Lamborghini_Urus",
+            searchQuery: "Lamborghini Urus SE"
+        },
+        {
+            name: "McLaren 750S",
+            brand: "McLaren",
+            model: "750S",
+            category: "Premium Cars",
+            image: "https://cms-assets-production.mclaren.com/6268/mclaren-750s-pure-engagement-desktop.webp",
+            fallbackImage: commonsUrl("McLaren_750S_1X7A2201.jpg"),
+            wikiTitle: "McLaren_720S",
+            searchQuery: "McLaren 750S"
+        },
+        {
+            name: "Bentley Continental GT / GTC",
+            brand: "Bentley",
+            model: "Continental GT / GTC",
+            category: "Premium Cars",
+            image: "https://uploads.audi.com/system/production/media/124930/images/42f4de310233d239de64a33367a5c95263b75c1c/A242819_web_2880.jpg?1719330869",
+            fallbackImage: commonsUrl("Bentley_Continental_GT_Speed_(2024)_1X7A2402.jpg"),
+            wikiTitle: "Bentley_Continental_GT",
+            searchQuery: "Bentley Continental GT"
+        },
+        {
+            name: "Aston Martin Vanquish",
+            brand: "Aston Martin",
+            model: "Vanquish",
+            category: "Premium Cars",
+            image: "https://www.astonmartin.com/-/media/models---vanquish/june-2026-refresh/vanquish-hero-desktop-2.jpg?mw=1920&rev=35c1964b346342c5811dd06db968ae97&hash=C33ED17E841A578A40A5CB0814063E4D",
+            fallbackImage: commonsUrl("Aston_Martin_Vanquish_(2025)_IMG_0001.jpg"),
+            wikiTitle: "Aston_Martin_Vanquish",
+            searchQuery: "Aston Martin Vanquish"
+        },
+        {
+            name: "Rolls-Royce Spectre",
+            brand: "Rolls-Royce",
+            model: "Spectre",
+            category: "Premium Cars",
+            image: "https://asset.autocarindia.com/static/news/images/20260603_091835_14a2a804.jpg?w=728&q=75&fm=auto",
+            fallbackImage: commonsUrl("Rolls-Royce_Spectre_1X7A0201.jpg"),
+            wikiTitle: "Rolls-Royce_Spectre",
+            searchQuery: "Rolls-Royce Spectre"
+        },
+        {
+            name: "Ferrari 12Cilindri",
+            brand: "Ferrari",
+            model: "12Cilindri",
+            category: "Premium Cars",
+            image: "https://m.atcdn.co.uk/ect/media/w600/e6482e0a13c249088e262e57bdac4c46.jpg",
+            fallbackImage: commonsUrl("Ferrari_12Cilindri_IMG_0001.jpg"),
+            wikiTitle: "Ferrari_12Cilindri",
+            searchQuery: "Ferrari 12Cilindri"
+        },
+        {
+            name: "Lamborghini Revuelto",
+            brand: "Lamborghini",
+            model: "Revuelto",
+            category: "Premium Cars",
+            image: "https://www.lamborghini.com/sites/it-en/files/DAM/lamborghini/facelift_2019/model_detail/revuelto/og.jpg",
+            fallbackImage: commonsUrl("Lamborghini_Revuelto_1X7A2302.jpg"),
+            wikiTitle: "Lamborghini_Revuelto",
+            searchQuery: "Lamborghini Revuelto"
+        },
+        {
+            name: "Ferrari Purosangue",
+            brand: "Ferrari",
+            model: "Purosangue",
+            category: "Premium Cars",
+            image: "https://cdn.ferrari.com/cms/network/media/img/resize/631b55bb9ba7b26ce62de2e7?",
+            fallbackImage: commonsUrl("Ferrari_Purosangue_1X7A0201.jpg"),
+            wikiTitle: "Ferrari_Purosangue",
+            searchQuery: "Ferrari Purosangue"
+        },
+        {
+            name: "Rolls-Royce Cullinan Series II",
+            brand: "Rolls-Royce",
+            model: "Cullinan Series II",
+            category: "Premium Cars",
+            image: "https://www.rollsroycelongisland.com/imagetag/3932/24/l/New-2026-Rolls-Royce-Cullinan-Series-II-1755068431.jpg",
+            fallbackImage: commonsUrl("Rolls-Royce_Cullinan_Series_II_1X7A0201.jpg"),
+            wikiTitle: "Rolls-Royce_Cullinan",
+            searchQuery: "Rolls-Royce Cullinan Series II"
         }
     ];
 
@@ -466,6 +682,8 @@
 
     global.CARS_CATALOG = CARS_CATALOG.map((car) => ({
         ...car,
-        slug: toSlug(car.name)
+        slug: toSlug(car.name),
+        thumbImage: toThumbUrl(car.image, 500),
+        thumbFallbackImage: toThumbUrl(car.fallbackImage, 500)
     }));
 })(typeof window !== "undefined" ? window : globalThis);

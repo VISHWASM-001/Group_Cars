@@ -9,11 +9,20 @@ test("Express app serves /, /login, /signup, /cars, /slideshow, and /car without
     t.after(() => server.close());
 
     const { port } = server.address();
-    for (const route of ["/", "/login", "/signup", "/cars", "/slideshow", "/car?slug=maruti-suzuki-swift"]) {
+    const expectedTitles = {
+        "/": /<title>Cars \| Group Cars<\/title>/,
+        "/login": /<title>Login \| Group Cars<\/title>/,
+        "/signup": /<title>Sign Up \| Group Cars<\/title>/,
+        "/cars": /<title>Cars \| Group Cars<\/title>/,
+        "/slideshow": /<title>Cars \| Group Cars<\/title>/,
+        "/car?slug=maruti-suzuki-swift": /<title>Car Specifications \| Group Cars<\/title>/
+    };
+    for (const [route, titlePattern] of Object.entries(expectedTitles)) {
         const response = await fetch(`http://127.0.0.1:${port}${route}`);
         assert.equal(response.status, 200, `Expected 200 for ${route}`);
         const html = await response.text();
         assert.match(html, /<!DOCTYPE html>/i);
+        assert.match(html, titlePattern, `Unexpected page served for ${route}`);
     }
 
     const corsResponse = await fetch(`http://127.0.0.1:${port}/api/health`, {

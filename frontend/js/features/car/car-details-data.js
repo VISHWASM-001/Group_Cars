@@ -15,6 +15,25 @@
         return { name, fuel, transmission, exShowroom, onRoadBengaluru, mileage, engine, highlight };
     }
 
+    /**
+     * Premium variant helper including exact INR ex-showroom, Karnataka on-road, and RTO tax values.
+     */
+    function pv(name, fuel, transmission, exShowroom, onRoadBengaluru, mileage, engine, highlight, exShowroomInr, onRoadInr, rtoKarnatakaInr) {
+        const entry = { name, fuel, transmission, exShowroom, onRoadBengaluru, mileage, engine, highlight };
+        if (typeof exShowroomInr === "number") entry.exShowroomInr = exShowroomInr;
+        if (typeof onRoadInr === "number") entry.onRoadInr = onRoadInr;
+        if (typeof rtoKarnatakaInr === "number") entry.rtoKarnatakaInr = rtoKarnatakaInr;
+        return entry;
+    }
+
+    const PREMIUM_META = {
+        currency: "INR",
+        rtoRegion: "Karnataka (Bengaluru)",
+        priceReferenceDate: "2026-12",
+        iceTaxNote: "~18% lifetime road tax + statutory fees/cess + 1% TCS + insurance (~23% total markup over ex-showroom)",
+        evTaxNote: "10% lifetime road tax + statutory fees/cess + 1% TCS + insurance (~15% total markup over ex-showroom)"
+    };
+
     const CAR_DETAILS_BY_SLUG = {
         "maruti-suzuki-swift": {
             status: "On Sale (India)",
@@ -964,6 +983,658 @@
                 v("Excite FC", "Electric (17.4 kWh)", "Automatic EV", "₹9.28 Lakh", "₹10.23 Lakh", "230 km", "17.4 kWh Prismatic Battery (42 PS)", "Adds 7.4 kW AC fast charging & electronic parking brake"),
                 v("Exclusive", "Electric (17.3 kWh)", "Automatic EV", "₹9.85 Lakh", "₹10.92 Lakh", "230 km", "17.3 kWh Prismatic Battery (42 PS)", "i-Smart connected car tech, 55+ commands & leatherette seats"),
                 v("Exclusive FC", "Electric (17.4 kWh)", "Automatic EV", "₹10.17 Lakh", "₹11.62 Lakh", "230 km", "17.4 kWh Prismatic Battery (42 PS)", "Flagship fast-charging urban EV with 4-wheel disc brakes")
+            ]
+        },
+
+        "toyota-vellfire": {
+            status: "On Sale (India)",
+            seating: "7 Seater",
+            segment: "Luxury Hybrid MPV",
+            powertrain: "2.5L Strong Hybrid (Petrol + Electric), e-CVT, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.carwale.com/toyota-cars/vellfire/",
+            keyFeatures: [
+                "190 bhp 2.5L self-charging strong hybrid with AWD",
+                "Powered Ottoman captain seats with heating, ventilation & massage (VIP)",
+                "Detachable rear seat touchscreen control panels & fold-out tables",
+                "Dual panoramic sunroofs & powered sliding rear doors",
+                "15-speaker JBL surround sound system",
+                "360-degree camera & Toyota Safety Sense ADAS"
+            ],
+            colors: [
+                c("Platinum White Pearl", "#f4f5f7"),
+                c("Precious Metal", "#787d84"),
+                c("Black", "#14161b")
+            ],
+            variants: [
+                pv("Hi", "Strong Hybrid", "e-CVT AWD", "₹1.20 Cr", "₹1.48 Cr", "19.28 kmpl (ARAI)", "2.5L Strong Hybrid (Petrol + Electric), e-CVT, AWD", "190 bhp self-charging strong hybrid MPV with dual panoramic sunroofs", 11999000, 14824473, 2210820),
+                pv("VIP Executive Lounge", "Strong Hybrid", "e-CVT AWD", "₹1.30 Cr", "₹1.61 Cr", "19.28 kmpl (ARAI)", "2.5L Strong Hybrid (Petrol + Electric), e-CVT, AWD", "Powered Ottoman captain seats with heating, ventilation & massage", 12999000, 16053036, 2390820)
+            ]
+        },
+
+        "bmw-x7": {
+            status: "On Sale (India)",
+            seating: "7 Seater",
+            segment: "Full-Size Luxury SUV",
+            powertrain: "3.0L Inline-6 Mild Hybrid (Diesel / Petrol), 8-Speed AT, xDrive AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.cardekho.com/bmw/x7",
+            keyFeatures: [
+                "Adaptive two-axle air suspension with ride-height adjustment",
+                "BMW Curved Display with iDrive & gesture control",
+                "Sky Lounge illuminated panoramic glass roof",
+                "Soft-close doors & hands-free powered split tailgate",
+                "21-inch M light-alloy wheels & M Sport brakes",
+                "Ventilated/heated electrically adjustable seats & ADAS"
+            ],
+            colors: [
+                c("Carbon Black Metallic", "#19202e"),
+                c("Mineral White Metallic", "#f3f4f6"),
+                c("Dravit Grey Metallic", "#56595f"),
+                c("BMW Individual Tanzanite Blue Metallic", "#182d52"),
+                c("Black Sapphire Metallic", "#111318"),
+                c("Sparkling Copper Grey Metallic", "#7c6d63")
+            ],
+            variants: [
+                pv("xDrive40d DPE 7 Seater (Diesel)", "Diesel", "8-Speed AT AWD", "₹1.32 Cr", "₹1.63 Cr", "14.31 kmpl", "3.0L Inline-6 Mild Hybrid Diesel, xDrive AWD", "7-seater luxury SUV with adaptive two-axle air suspension", 13220000, 16324548, 2430600),
+                pv("xDrive40i M Sport (Petrol)", "Petrol", "8-Speed AT AWD", "₹1.35 Cr", "₹1.67 Cr", "11.29 kmpl", "3.0L Inline-6 Mild Hybrid Petrol, xDrive AWD", "M Sport styling, 21-inch M alloys & Sky Lounge panoramic roof", 13490000, 16656260, 2479200),
+                pv("xDrive40d M Sport (Diesel)", "Diesel", "8-Speed AT AWD", "₹1.39 Cr", "₹1.71 Cr", "14.31 kmpl", "3.0L Inline-6 Mild Hybrid Diesel, xDrive AWD", "Top-trim M Sport diesel with M Sport brakes & gesture control", 13860000, 17110828, 2545800)
+            ]
+        },
+
+        "mercedes-benz-gls": {
+            status: "On Sale (India)",
+            seating: "7 Seater",
+            segment: "Full-Size Luxury SUV",
+            powertrain: "3.0L Inline-6 48V Mild Hybrid (Petrol / Diesel), 9-Speed AT, 4MATIC AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.cardekho.com/mercedes-benz/gls",
+            keyFeatures: [
+                "AIRMATIC air suspension with adaptive damping",
+                "Five-zone automatic climate control with air purifier",
+                "MBUX dual-screen infotainment with voice assistant & Transparent Bonnet",
+                "Burmester surround sound system & rear MBUX tablet",
+                "9 airbags & Active Brake Assist ADAS",
+                "7-seater cabin with electrically foldable second & third rows"
+            ],
+            colors: [
+                c("Polar White", "#f5f6f8"),
+                c("Obsidian Black", "#14161c"),
+                c("High-Tech Silver", "#b7bec7"),
+                c("Sodalite Blue", "#1c365c"),
+                c("Selenite Grey", "#61666e"),
+                c("Alpine Grey", "#8d9299")
+            ],
+            variants: [
+                pv("GLS 450 4MATIC AMG Line (Petrol)", "Petrol", "9-Speed AT AWD", "₹1.38 Cr", "₹1.70 Cr", "12.0 kmpl (ARAI); ~10 kmpl user-reported (Diesel)", "3.0L Inline-6 48V Mild Hybrid Petrol, 4MATIC AWD", "AMG Line 7-seater with AIRMATIC & Burmester surround sound", 13750000, 16975686, 2526000),
+                pv("GLS 450d 4MATIC AMG Line (Diesel)", "Diesel", "9-Speed AT AWD", "₹1.40 Cr", "₹1.72 Cr", "12.0 kmpl (ARAI); ~10 kmpl user-reported (Diesel)", "3.0L Inline-6 48V Mild Hybrid Diesel, 4MATIC AWD", "Torque-rich 48V mild-hybrid diesel with Transparent Bonnet", 13970000, 17245970),
+                pv("GLS 450 4MATIC Night Edition (Petrol)", "Petrol", "9-Speed AT AWD", "₹1.41 Cr", "₹1.73 Cr", "12.0 kmpl (ARAI); ~10 kmpl user-reported (Diesel)", "3.0L Inline-6 48V Mild Hybrid Petrol, 4MATIC AWD", "Night Edition blacked-out trim & 5-zone climate control", 14050000, 17344255),
+                pv("GLS 450d 4MATIC Night Edition (Diesel)", "Diesel", "9-Speed AT AWD", "₹1.43 Cr", "₹1.76 Cr", "12.0 kmpl (ARAI); ~10 kmpl user-reported (Diesel)", "3.0L Inline-6 48V Mild Hybrid Diesel, 4MATIC AWD", "Flagship Night Edition diesel with rear MBUX tablet & ADAS", 14270000, 17615000)
+            ]
+        },
+
+        "porsche-cayenne-suv-coupe-electric": {
+            status: "On Sale (India)",
+            seating: "5 Seater (4 Seater Coupe)",
+            segment: "Performance Luxury SUV",
+            powertrain: "3.0L V6 Turbo / 4.0L V8 Twin-Turbo Petrol (8-Speed AT) or Dual-Motor EV, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.porsche.com/middle-east/_india_/models/cayenne/",
+            keyFeatures: [
+                "Porsche Active Suspension Management (PASM) & adaptive air suspension",
+                "Curved 12.6-inch digital cockpit + 12.3-inch PCM + optional passenger display",
+                "HD-Matrix LED headlights",
+                "Four-zone automatic climate control & air quality system",
+                "10 airbags & 5-Star Euro NCAP safety rating",
+                "Sport Chrono package & optional rear-axle steering"
+            ],
+            colors: [
+                c("Carrara White Metallic", "#f3f4f6"),
+                c("Chromite Black Metallic", "#181a1f"),
+                c("Dolomite Silver Metallic", "#c4c9d0"),
+                c("Black", "#121316"),
+                c("Quartzite Grey Metallic", "#585c63"),
+                c("Algarve Blue Metallic", "#1f3c63"),
+                c("Carmine Red", "#a41624")
+            ],
+            variants: [
+                pv("Cayenne Base (3.0L V6 Petrol)", "Petrol", "8-Speed AT AWD", "₹1.51 Cr", "₹1.87 Cr", "8.9 – 10.8 kmpl (Petrol); Electric variants available", "3.0L V6 Turbo Petrol, 8-Speed AT, AWD", "PASM adaptive suspension, HD-Matrix LEDs & curved 12.6-inch cockpit", 15118000, 18656359, 2772240),
+                pv("Cayenne Coupe Base (3.0L V6 Petrol)", "Petrol", "8-Speed AT AWD", "₹1.57 Cr", "₹1.94 Cr", "8.9 – 10.8 kmpl (Petrol); Electric variants available", "3.0L V6 Turbo Petrol, 8-Speed AT, AWD", "Fastback Coupe roofline with Sport Chrono package", 15737000, 19416839, 2883660),
+                pv("Cayenne Electric Base (436 bhp EV)", "Electric", "Single-Speed AWD", "₹1.77 Cr", "₹2.04 Cr", "Electric variant (zero-emission AWD)", "Dual-Motor Electric (436 bhp), AWD", "All-electric 436 bhp Cayenne with Karnataka EV 10% road tax", 17727000, 20439216, 1823700),
+                pv("Cayenne Black Edition (3.0L V6 Petrol)", "Petrol", "8-Speed AT AWD", "₹1.83 Cr", "₹2.26 Cr", "8.9 – 10.8 kmpl (Petrol); Electric variants available", "3.0L V6 Turbo Petrol, 8-Speed AT, AWD", "Black Edition exterior accents & four-zone climate control", 18303000, 22569331, 3345540),
+                pv("Cayenne Coupe Black Edition (3.0L V6 Petrol)", "Petrol", "8-Speed AT AWD", "₹1.90 Cr", "₹2.34 Cr", "8.9 – 10.8 kmpl (Petrol); Electric variants available", "3.0L V6 Turbo Petrol, 8-Speed AT, AWD", "Coupe Black Edition with adaptive air suspension", 18995000, 23419496, 3470100),
+                pv("Cayenne GTS Coupe (4.0L V8 Petrol)", "Petrol", "8-Speed AT AWD", "₹2.13 Cr", "₹2.62 Cr", "8.9 – 10.8 kmpl (Petrol); Electric variants available", "4.0L V8 Twin-Turbo Petrol, 8-Speed AT, AWD", "GTS 4.0L Twin-Turbo V8 performance SUV Coupe", 21261000, 26203418, 3877980),
+                pv("Cayenne Electric Turbo (1140 bhp EV)", "Electric", "Single-Speed AWD", "₹2.28 Cr", "₹2.62 Cr", "Electric variant (zero-emission AWD)", "Dual-Motor Electric (1,140 bhp), AWD", "1,140 bhp flagship electric Cayenne Turbo with AWD", 22751000, 26209594, 2326100)
+            ]
+        },
+
+        "bmw-i7": {
+            status: "On Sale (India)",
+            seating: "5 Seater",
+            segment: "Flagship Electric Luxury Sedan",
+            powertrain: "112.5 kWh Dual-Motor Electric, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.evTaxNote,
+            sourcePageUrl: "https://www.bmw.in/en/all-models/7-series/sedan/bmw-i7-sedan.html",
+            keyFeatures: [
+                "31.3-inch 8K fold-down rear BMW Theatre Screen with streaming & gaming",
+                "14.6-inch passenger display & Panoramic Vision HUD",
+                "Automatic power-assisted doors & Executive Lounge reclining rear seats",
+                "Illuminated BMW Iconic Glow kidney grille & Crystal headlights",
+                "Bowers & Wilkins Diamond Surround Sound System",
+                "0-100 kmph in 3.8 seconds (M70 xDrive)"
+            ],
+            colors: [
+                c("Mineral White Metallic", "#f3f4f6"),
+                c("Oxide Grey Metallic", "#7c7b77"),
+                c("M Carbon Black Metallic", "#19202e"),
+                c("BMW Individual Tanzanite Blue Metallic", "#182d52"),
+                c("Vancouver Green", "#2b4238")
+            ],
+            variants: [
+                pv("i7 50 xDrive M Sport (449 bhp)", "Electric", "Single-Speed AWD", "₹1.95 Cr", "₹2.25 Cr", "686 – 728 km/charge (WLTP claimed)", "112.5 kWh Dual-Motor Electric (449 bhp), AWD", "31.3-inch 8K rear Theatre Screen & Executive Lounge seating", 19500000, 22475617, 2001000),
+                pv("i7 M70 xDrive (671 bhp)", "Electric", "Single-Speed AWD", "₹2.65 Cr", "₹3.05 Cr", "686 – 728 km/charge (WLTP claimed)", "112.5 kWh Dual-Motor Electric (671 bhp), AWD", "M Performance flagship: 0–100 km/h in 3.8s with Bowers & Wilkins Diamond", 26500000, 30515554, 2701000)
+            ]
+        },
+
+        "toyota-land-cruiser-300": {
+            status: "On Sale (India)",
+            seating: "5 Seater",
+            segment: "Flagship Off-Road Luxury SUV",
+            powertrain: "3.3L V6 Twin-Turbo Diesel (304 bhp / 700 Nm), 10-Speed AT, 4WD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.toyotabharat.com/showroom/lc300/",
+            keyFeatures: [
+                "Full-time 4WD with front, center & rear differential locks (GR-S)",
+                "E-KDSS (Electronic Kinetic Dynamic Suspension System)",
+                "Multi-Terrain Select, Crawl Control & Multi-Terrain Monitor",
+                "Heated & ventilated leather seats with 4-zone climate control",
+                "14-speaker JBL audio & 12.3-inch infotainment display",
+                "10 airbags & Toyota Safety Sense ADAS"
+            ],
+            colors: [
+                c("Precious White Pearl", "#f4f5f7"),
+                c("Attitude Black", "#14161a")
+            ],
+            variants: [
+                pv("ZX", "Diesel", "10-Speed AT 4WD", "₹2.18 Cr", "₹2.79 Cr", "~11 – 14 kmpl (user-reported/indicative)", "3.3L V6 Twin-Turbo Diesel (304 bhp / 700 Nm), 10-Speed AT, 4WD", "Full-time 4WD with Crawl Control, 14-speaker JBL & 10 airbags", 21775000, 27887593, 4377645),
+                pv("GR-S", "Diesel", "10-Speed AT 4WD", "₹2.25 Cr", "₹2.88 Cr", "~11 – 14 kmpl (user-reported/indicative)", "3.3L V6 Twin-Turbo Diesel (304 bhp / 700 Nm), 10-Speed AT, 4WD", "GAZOO Racing Sport with E-KDSS & front/center/rear diff locks", 22493300, 28820358, 4521161)
+            ]
+        },
+
+        "mercedes-benz-s-class": {
+            status: "On Sale (India)",
+            seating: "5 Seater",
+            segment: "Flagship Luxury Sedan",
+            powertrain: "3.0L Inline-6 Plug-in Hybrid (22 kWh Battery, 429–449 bhp), 9-Speed AT",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.mercedes-benz.co.in/passengercars/models/saloon-long/s-class/overview.html",
+            keyFeatures: [
+                "15 airbags including world-first rear frontal passenger airbags",
+                "Full-width MBUX Superscreen with central & front passenger displays",
+                "Executive reclining rear seats with calf-rest & multi-contour massage",
+                "AIRMATIC air suspension & rear-axle steering",
+                "Tri-star LED headlamps & tail lamps with DIGITAL LIGHT",
+                "Active ambient lighting & Level 2 ADAS"
+            ],
+            colors: [
+                c("Emerald Green", "#1b3a2e"),
+                c("Verde Silver", "#9ea89e"),
+                c("Obsidian Black", "#14161c"),
+                c("Opalite White Bright", "#f5f6f8"),
+                c("Carneol Red Metallic", "#7c2029"),
+                c("Silver Metallic", "#bec5cd"),
+                c("Chromite Black Metallic", "#1b1d22"),
+                c("Allanite Green Metallic", "#384c42"),
+                c("Velvet Brown", "#4a332a")
+            ],
+            variants: [
+                pv("S 450e Launch Edition", "Plug-in Hybrid", "9-Speed AT", "₹2.20 Cr", "₹2.71 Cr", "32.3 kmpl (combined PHEV) + 115 km electric-only range", "3.0L Inline-6 Plug-in Hybrid (22 kWh Battery, 429–449 bhp)", "15 airbags, MBUX Superscreen & 115 km pure-electric range", 22000000, 27111326, 4011000),
+                pv("S 450e MANUFAKTUR Edition", "Plug-in Hybrid", "9-Speed AT", "₹2.38 Cr", "₹2.93 Cr", "32.3 kmpl (combined PHEV) + 115 km electric-only range", "3.0L Inline-6 Plug-in Hybrid (22 kWh Battery, 429–449 bhp)", "Bespoke MANUFAKTUR craftsmanship with Executive rear massage suite", 23800000, 29322738, 4335000)
+            ]
+        },
+
+        "porsche-911": {
+            status: "On Sale (India)",
+            seating: "2+2 Seater (2 Seater GT3)",
+            segment: "Iconic Sports Car / Coupe",
+            powertrain: "3.0L–4.0L Flat-6 (Turbo / NA / T-Hybrid), 7/8-Speed PDK DCT, RWD/AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.porsche.com/middle-east/_india_/models/911/911-turbo-models/911-turbo-s/",
+            keyFeatures: [
+                "Iconic rear-engine flat-six layout with PDK dual-clutch transmission",
+                "Porsche Active Suspension Management (PASM) & rear-axle steering",
+                "Sport Chrono package with steering-wheel drive mode switch",
+                "HD-Matrix LED headlights & active aerodynamics (Turbo S / GT3)",
+                "Curved 12.6-inch all-digital driver display & Porsche Communication Management",
+                "Optional Porsche Ceramic Composite Brakes (PCCB) & front-axle lift"
+            ],
+            colors: [
+                c("Carmine Red", "#a41624"),
+                c("Guards Red", "#d61e21"),
+                c("GT Silver Metallic", "#b8bec6"),
+                c("Jet Black Metallic", "#14161a"),
+                c("Aventurine Green Metallic", "#3d4c41"),
+                c("White", "#f6f7f9"),
+                c("Gentian Blue Metallic", "#1f3c70"),
+                c("Ice Grey Metallic", "#d9dee3")
+            ],
+            variants: [
+                pv("911 Carrera (3.0L Twin-Turbo, 380 bhp)", "Petrol", "8-Speed PDK RWD", "₹2.11 Cr", "₹2.60 Cr", "10.0 – 10.6 kmpl", "3.0L Twin-Turbo Flat-6 (380 bhp), PDK DCT, RWD", "Pure rear-engine Carrera with PASM & curved 12.6-inch cockpit", 21129000, 26041248, 3854220),
+                pv("911 Carrera 4 GTS (AWD, 533 bhp)", "T-Hybrid Petrol", "8-Speed PDK AWD", "₹2.82 Cr", "₹3.47 Cr", "9.9 – 10.5 kmpl", "3.6L T-Hybrid Flat-6 (533 bhp), PDK DCT, AWD", "Performance T-Hybrid AWD with rear-axle steering & Sport Chrono", 28214000, 34745612, 5129520),
+                pv("911 GT3 (4.0L NA Flat-6, 503 bhp)", "Petrol", "7-Speed PDK RWD", "₹3.33 Cr", "₹4.09 Cr", "8.9 kmpl", "4.0L Naturally Aspirated Flat-6 (503 bhp), PDK DCT, RWD", "High-revving naturally aspirated motorsport icon with active aero", 33260000, 40944938, 6037800),
+                pv("911 Turbo S (3.6L Turbo Hybrid AWD, 632+ bhp)", "T-Hybrid Petrol", "8-Speed PDK AWD", "₹3.82 Cr", "₹4.71 Cr", "9.5 kmpl", "3.6L Turbo Hybrid Flat-6 (632+ bhp), PDK DCT, AWD", "Flagship all-weather supercar with active aero & ceramic brakes", 38249000, 47074236, 6935820)
+            ]
+        },
+
+        "land-rover-range-rover": {
+            status: "On Sale (India)",
+            seating: "4 / 5 / 7 Seater (LWB)",
+            segment: "Ultra-Luxury SUV",
+            powertrain: "3.0L Inline-6 (Diesel/Petrol) & 4.4L Twin-Turbo V8 Mild Hybrid, 8-Speed AT, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.rangerover.com/en-gb/range-rover/sv.html",
+            keyFeatures: [
+                "Electronic Air Suspension with Dynamic Response Pro & All-Wheel Steering",
+                "Meridian Signature Sound System with active noise cancellation",
+                "13.1-inch curved Pivi Pro touchscreen & dual rear entertainment screens",
+                "Executive Class Comfort Plus rear seats with deployable club table (SV)",
+                "Terrain Response 2 with 900 mm wading depth",
+                "Soft-close doors, pixel LED headlights & SV bespoke ceramic finishes"
+            ],
+            colors: [
+                c("Fuji White", "#f4f5f7"),
+                c("Santorini Black", "#14161a"),
+                c("Eiger Grey", "#6c727a"),
+                c("Portofino Blue", "#253e5c"),
+                c("Lantau Bronze", "#75634f"),
+                c("Hakuba Silver", "#c4c9cf"),
+                c("Belgravia Green", "#1e3a2d"),
+                c("Deep Black", "#101216"),
+                c("Deep Satin Blue", "#20334d"),
+                c("Amethyst Grey Purple", "#554c5e"),
+                c("Warm Rose", "#9e7c7b"),
+                c("Satin Gold", "#b7995e"),
+                c("Soft-toned Blue", "#7c95aa")
+            ],
+            variants: [
+                pv("HSE LWB 3.0 Diesel", "Diesel", "8-Speed AT AWD", "₹2.40 Cr", "₹2.96 Cr", "8.5 – 13.1 kmpl (variant dependent)", "3.0L Inline-6 Mild Hybrid Diesel, 8-Speed AT, AWD", "Long-wheelbase HSE with Dynamic Response Pro & 900 mm wading", 24000000, 29568450, 4371000),
+                pv("Autobiography LWB 3.0 Petrol", "Petrol", "8-Speed AT AWD", "₹2.65 Cr", "₹3.26 Cr", "8.5 – 13.1 kmpl (variant dependent)", "3.0L Inline-6 Mild Hybrid Petrol, 8-Speed AT, AWD", "Autobiography LWB with Meridian Signature audio & rear screens", 26500000, 32639856),
+                pv("SV Ultra 4.4L Mild Hybrid Petrol", "Petrol", "8-Speed AT AWD", "₹3.80 Cr", "₹4.68 Cr", "8.5 – 13.1 kmpl (variant dependent)", "4.4L Twin-Turbo V8 Mild Hybrid Petrol, 8-Speed AT, AWD", "SV bespoke ceramics, deployable club table & V8 power", 38000000, 46768324, 6891000),
+                pv("SV LWB 3.0L Mild Hybrid Diesel", "Diesel", "8-Speed AT AWD", "₹3.83 Cr", "₹4.71 Cr", "8.5 – 13.1 kmpl (variant dependent)", "3.0L Inline-6 Mild Hybrid Diesel, 8-Speed AT, AWD", "Long-wheelbase SV Diesel Executive Class Comfort Plus", 38304000, 47141807, 6945720),
+                pv("SV LWB 4.4L Mild Hybrid Petrol", "Petrol", "8-Speed AT AWD", "₹4.25 Cr", "₹5.23 Cr", "8.5 – 13.1 kmpl (variant dependent)", "4.4L Twin-Turbo V8 Mild Hybrid Petrol, 8-Speed AT, AWD", "SV LWB V8 flagship with active noise cancellation", 42513333, 52313235, 7703400),
+                pv("SV 4.4L Mild Hybrid Petrol Masara Edition", "Petrol", "8-Speed AT AWD", "₹4.66 Cr", "₹5.73 Cr", "8.5 – 13.1 kmpl (variant dependent)", "4.4L Twin-Turbo V8 Mild Hybrid Petrol, 8-Speed AT, AWD", "Limited India-inspired SV Masara Edition craftsmanship", 46573333, 57301198, 8434200),
+                pv("SV 4.4L Petrol Sawai Edition", "Petrol", "8-Speed AT AWD", "₹4.90 Cr", "₹6.03 Cr", "8.5 – 13.1 kmpl (variant dependent)", "4.4L Twin-Turbo V8 Mild Hybrid Petrol, 8-Speed AT, AWD", "Ultra-exclusive SV Sawai Edition flagship SUV", 49000000, 60282510, 8871000)
+            ]
+        },
+
+        "aston-martin-vantage": {
+            status: "On Sale (India)",
+            seating: "2 Seater",
+            segment: "British V8 Sports Car",
+            powertrain: "4.0L Twin-Turbo V8 (670 bhp / 800 Nm), 8-Speed ZF AT, RWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.cardekho.com/aston-martin/vantage/pictures",
+            keyFeatures: [
+                "Hand-built 670 bhp 4.0L Twin-Turbo V8 with 325 kmph top speed",
+                "Bilstein DTX adaptive dampers & 50:50 weight distribution",
+                "Electronic Rear Differential (E-Diff) & Adjustable Traction Control",
+                "10.25-inch Pure Black touchscreen with tactile alloy switches",
+                "16-way electrically adjustable sports seats & Bowers & Wilkins audio",
+                "Optional carbon-ceramic braking system"
+            ],
+            colors: [
+                c("Aston Martin Racing Green", "#0e3b2e"),
+                c("Jet Black", "#14161a"),
+                c("Quantum Silver", "#7e848d"),
+                c("Malachite Green", "#1c5443"),
+                c("Liquid Crimson", "#8e1c29"),
+                c("Neutron White", "#f3f4f6"),
+                c("Plasma Blue", "#234a85"),
+                c("Cosmopolitan Yellow (17 factory shades + Q Bespoke)", "#e0b422")
+            ],
+            variants: [
+                pv("Vantage Coupe", "Petrol", "8-Speed ZF AT RWD", "₹3.15 Cr", "₹3.88 Cr", "~8.2 kmpl (WLTP indicative)", "4.0L Twin-Turbo V8 (670 bhp / 800 Nm), 8-Speed ZF AT, RWD", "50:50 balance, Bilstein DTX dampers & 325 kmph top speed", 31500000, 38782668, 5721000),
+                pv("Vantage Roadster", "Petrol", "8-Speed ZF AT RWD", "₹3.35 Cr", "₹4.12 Cr", "~8.2 kmpl (WLTP indicative)", "4.0L Twin-Turbo V8 (670 bhp / 800 Nm), 8-Speed ZF AT, RWD", "Open-top 670 bhp V8 Roadster with Bowers & Wilkins audio", 33500000, 41239793, 6081000)
+            ]
+        },
+
+        "mercedes-maybach-s-class": {
+            status: "On Sale (India)",
+            seating: "4 Seater (First-Class Suite)",
+            segment: "Chauffeur Ultra-Luxury Sedan",
+            powertrain: "3.0L Inline-6 Plug-in Hybrid (21.96 kWh Battery, 577 bhp / 750 Nm), 9-Speed AT, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+            keyFeatures: [
+                "Extended 5.3m+ wheelbase with First-Class Rear Suite & calf-massage seats",
+                "Dual 13.1-inch rear passenger entertainment displays",
+                "Burmester 4D High-End Surround Sound with Active Road Noise Compensation",
+                "Electrically operated rear comfort doors & silver-plated champagne flutes option",
+                "Dedicated Maybach drive mode with E-ACTIVE BODY CONTROL suspension",
+                "Hand-finished dual-tone exterior paint options"
+            ],
+            colors: [
+                c("Emerald Green Metallic / Mojave Silver Metallic", "#1b3a2e", "#b8aa98"),
+                c("Verde Silver Metallic", "#9ea89e"),
+                c("Opal White Bright / Verde Silver Metallic", "#f5f6f8", "#9ea89e"),
+                c("High-Tech Silver Metallic / Selenite Grey Metallic", "#b7bec7", "#61666e"),
+                c("Obsidian Black Metallic / High-Tech Silver Metallic", "#14161c", "#b7bec7"),
+                c("Emerald Green Metallic", "#1b3a2e"),
+                c("Nautical Blue Metallic / High-Tech Silver Metallic", "#1d3557", "#b7bec7"),
+                c("Dark Olive Green Magno", "#3f4634"),
+                c("Warm Grey Solid", "#8e8a84")
+            ],
+            variants: [
+                pv("Maybach S 580e", "Plug-in Hybrid", "9-Speed AT AWD", "₹3.20 Cr", "₹3.94 Cr", "34.48 kmpl (ARAI combined PHEV)", "3.0L Inline-6 Plug-in Hybrid (21.96 kWh, 577 bhp / 750 Nm), AWD", "First-Class Rear Suite, Burmester 4D audio & powered rear comfort doors", 32000000, 39396950, 5811000)
+            ]
+        },
+
+        "lamborghini-urus-se": {
+            status: "On Sale (India)",
+            seating: "5 Seater",
+            segment: "Plug-in Hybrid Super SUV",
+            powertrain: "4.0L Twin-Turbo V8 + Electric Motor PHEV (25.9 kWh, 789 bhp), 8-Speed AT, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.lamborghini.com/en-en/history/urus",
+            keyFeatures: [
+                "789 bhp combined PHEV output with 312 kmph top speed",
+                "11 combined driving & hybrid modes (Strada, Sport, Corsa, Neve, Sabbia, Terra + EV/Hybrid/Performance/Recharge)",
+                "Adaptive pneumatic air suspension with active roll stabilization & rear-wheel steering",
+                "Carbon-ceramic brakes & electronic torque-vectoring transfer case",
+                "Dual 12.3-inch cockpit & HMI touchscreens with telemetry",
+                "8 airbags & Forward Collision Warning with AEB"
+            ],
+            colors: [
+                c("Bianco Icarus", "#f2f4f7"),
+                c("Bianco Monocerus", "#f8fafc"),
+                c("Giallo Inti", "#f0b400"),
+                c("Oro Elios", "#c9a24b"),
+                c("Arancio Borealis", "#f95b12"),
+                c("Blu Astraeus", "#1a335c"),
+                c("Nero Noctis", "#14161a"),
+                c("Verde Selvans (32 standard shades + Ad Personam bespoke)", "#34a832")
+            ],
+            variants: [
+                pv("Urus SE 4WD", "Plug-in Hybrid", "8-Speed AT AWD", "₹4.47 Cr", "₹5.51 Cr", "7.0 kmpl (user-reported combined); ~60 km EV-only range", "4.0L Twin-Turbo V8 + Electric Motor PHEV (25.9 kWh, 789 bhp), AWD", "789 bhp Super SUV with 11 drive modes & carbon-ceramic brakes", 44741259, 55050380, 8104426)
+            ]
+        },
+
+        "mclaren-750s": {
+            status: "On Sale (India)",
+            seating: "2 Seater",
+            segment: "Lightweight V8 Supercar",
+            powertrain: "4.0L Twin-Turbo V8 (740 bhp / 800 Nm), 7-Speed DCT, RWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.mclaren.com/cars/uk_en/750s",
+            keyFeatures: [
+                "Monocage II carbon-fibre monocoque tub (1,389 kg kerb weight)",
+                "Proactive Chassis Control III linked-hydraulic adaptive suspension",
+                "Electro-hydraulic steering & Variable Drift Control",
+                "Active rear airbrake wing & centre-exit stainless steel exhaust",
+                "4-second high-speed vehicle nose-lift system",
+                "Dihedral doors, Apple CarPlay & Bowers & Wilkins audio"
+            ],
+            colors: [
+                c("McLaren Orange", "#f96302"),
+                c("Indy Orange", "#e05212"),
+                c("Monaco White", "#f4f5f7"),
+                c("Silica White", "#eaecef"),
+                c("Onyx Black", "#14161a"),
+                c("Le Mans Grey", "#5a6068"),
+                c("Anthracite", "#3c4047"),
+                c("MSO Bespoke Palette (8 standard colours)", "#2563eb")
+            ],
+            variants: [
+                pv("750S Coupe", "Petrol", "7-Speed DCT RWD", "₹5.59 Cr", "₹6.88 Cr", "8.0 kmpl (user-reported); ~12 kmpl claimed", "4.0L Twin-Turbo V8 (740 bhp / 800 Nm), 7-Speed DCT, RWD", "1,389 kg carbon Monocage II coupe with dihedral doors", 55905405, 68766231, 10113973),
+                pv("750S Spider", "Petrol", "7-Speed DCT RWD", "₹5.59 Cr", "₹6.88 Cr", "8.0 kmpl (user-reported); ~12 kmpl claimed", "4.0L Twin-Turbo V8 (740 bhp / 800 Nm), 7-Speed DCT, RWD", "Retractable hardtop 740 bhp V8 Spider with Proactive Chassis Control III", 55905405, 68766231, 10113973)
+            ]
+        },
+
+        "bentley-continental-gt-gtc": {
+            status: "On Sale (India)",
+            seating: "4 Seater (2+2)",
+            segment: "Ultra-Luxury Grand Tourer",
+            powertrain: "4.0L Twin-Turbo V8 / 6.0L Twin-Turbo W12, 8-Speed DCT, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.audi.com/en/media-releases/the-new-continental-gt-speed-redefining-the-definitive-grand-tourer-16067",
+            keyFeatures: [
+                "Signature Bentley Rotating Display (12.3-inch screen / 3 analog dials / veneer)",
+                "48V Bentley Dynamic Ride active anti-roll control & 3-chamber air suspension",
+                "All-Wheel Steering & electronic limited-slip differential (Speed)",
+                "Hand-crafted diamond-in-diamond quilted leather & Mulliner veneers",
+                "Optional Naim for Bentley 18-speaker 2,200W audio system",
+                "Tailored insulated fabric convertible roof (GTC)"
+            ],
+            colors: [
+                c("Radium Mulliner", "#8da634"),
+                c("Old English White Solid Mulliner", "#efeae0"),
+                c("Monaco Yellow Solid Mulliner", "#e5be2c"),
+                c("Khamun Mulliner", "#c59d34"),
+                c("Gravity Grey", "#555a60"),
+                c("Beluga", "#14161a"),
+                c("Glacier White", "#f4f6f8"),
+                c("Onyx (12 standard + Mulliner bespoke)", "#1b1d22")
+            ],
+            variants: [
+                pv("Continental GT V8", "Petrol", "8-Speed DCT AWD", "₹5.23 Cr", "~₹6.43 Cr (est.)", "12.9 kmpl (V8 ARAI)", "4.0L Twin-Turbo V8, 8-Speed DCT, AWD", "Bentley Rotating Display & 48V Bentley Dynamic Ride", 52293400, 64320000),
+                pv("Continental GTC V8", "Petrol", "8-Speed DCT AWD", "₹5.76 Cr", "~₹7.09 Cr (est.)", "12.9 kmpl (V8 ARAI)", "4.0L Twin-Turbo V8, 8-Speed DCT, AWD", "Tailored insulated fabric convertible Grand Tourer", 57618100, 70870000),
+                pv("Continental GT S V8", "Petrol", "8-Speed DCT AWD", "₹5.89 Cr", "~₹7.24 Cr (est.)", "12.9 kmpl (V8 ARAI)", "4.0L Twin-Turbo V8, 8-Speed DCT, AWD", "Sport-focused S trim with blackline exterior & sports exhaust", 58860400, 72395000),
+                pv("Continental GT Azure V8", "Petrol", "8-Speed DCT AWD", "₹6.30 Cr", "~₹7.75 Cr (est.)", "12.9 kmpl (V8 ARAI)", "4.0L Twin-Turbo V8, 8-Speed DCT, AWD", "Wellbeing-focused Azure specification with quilted comfort seating", 63028664, 77520000),
+                pv("Continental GT Speed (W12)", "Petrol", "8-Speed DCT AWD", "₹6.46 Cr", "~₹7.95 Cr (est.)", "6.38 kmpl (W12 ARAI)", "6.0L Twin-Turbo W12, 8-Speed DCT, AWD", "W12 performance flagship with eLSD & All-Wheel Steering", 64596706, 79450000),
+                pv("Continental GT Mulliner W12", "Petrol", "8-Speed DCT AWD", "₹7.95 Cr", "~₹9.78 Cr (est.)", "6.38 kmpl (W12 ARAI)", "6.0L Twin-Turbo W12, 8-Speed DCT, AWD", "Bespoke Mulliner W12 coupe with diamond-quilted hide & veneers", 79490219, 97760000),
+                pv("Continental GTC Mulliner W12", "Petrol", "8-Speed DCT AWD", "₹8.45 Cr", "~₹10.39 Cr (est.)", "6.38 kmpl (W12 ARAI)", "6.0L Twin-Turbo W12, 8-Speed DCT, AWD", "Ultimate open-top Mulliner W12 Grand Tourer", 84500000, 103930000)
+            ]
+        },
+
+        "aston-martin-vanquish": {
+            status: "On Sale (India)",
+            seating: "2 Seater",
+            segment: "Flagship V12 Grand Tourer",
+            powertrain: "5.2L Twin-Turbo V12 (835 bhp / 1,000 Nm), 8-Speed ZF AT, RWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.astonmartin.com/en/models/vanquish",
+            keyFeatures: [
+                "5.2L Twin-Turbo V12 producing 835 bhp and 1,000 Nm torque",
+                "Full carbon-fibre body panels & bonded aluminium structure",
+                "Bilstein DTX adaptive dampers & electronic rear differential",
+                "Standard Carbon Ceramic Brakes & bespoke Pirelli P Zero tyres",
+                "16-way power leather seats & panoramic glass roof (Coupe)",
+                "10.25-inch infotainment & 15-speaker Bowers & Wilkins surround sound"
+            ],
+            colors: [
+                c("Aluminite Silver", "#b9c0c8"),
+                c("Jet Black", "#14161a"),
+                c("Aston Martin Racing Green", "#0e3b2e"),
+                c("Supernova Red", "#b81d29"),
+                c("Lunar White", "#f3f4f6"),
+                c("Minotaur Green", "#1e3a30"),
+                c("Xenon Grey (11 factory shades + Q Bespoke)", "#575d66")
+            ],
+            variants: [
+                pv("Vanquish Coupe", "Petrol", "8-Speed ZF AT RWD", "₹6.40 Cr", "₹7.87 Cr", "~7.3 kmpl (WLTP indicative)", "5.2L Twin-Turbo V12 (835 bhp / 1,000 Nm), 8-Speed ZF AT, RWD", "Carbon-fibre V12 flagship with 1,000 Nm torque & Carbon Ceramic Brakes", 64000000, 78700000),
+                pv("Vanquish Volante (Convertible)", "Petrol", "8-Speed ZF AT RWD", "₹6.90 Cr", "₹8.49 Cr", "~7.3 kmpl (WLTP indicative)", "5.2L Twin-Turbo V12 (835 bhp / 1,000 Nm), 8-Speed ZF AT, RWD", "Open-top 835 bhp V12 Volante with Bowers & Wilkins 15-speaker audio", 69000000, 84900000)
+            ]
+        },
+
+        "rolls-royce-spectre": {
+            status: "On Sale (India)",
+            seating: "4 Seater",
+            segment: "Ultra-Luxury Electric Super Coupe",
+            powertrain: "102 kWh Dual-Motor Electric (577–650 bhp / 900–1,075 Nm), AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.evTaxNote,
+            sourcePageUrl: "https://www.autocarindia.com/car-news/rolls-royce-spectre-series-ii-debuts-with-more-range-and-power-439872",
+            keyFeatures: [
+                "Planar Suspension System delivering signature 'Magic Carpet Ride'",
+                "Starlight Doors (4,796 illuminated perforations) & Starlight Headliner",
+                "Widest illuminated Pantheon Grille & aero-tuned Spirit of Ecstasy",
+                "Rear-hinged power-assisted coach doors & four-wheel steering",
+                "SPIRIT digital luxury architecture & Bespoke 18-speaker audio",
+                "Infinity Mode & Spirited Mode (Black Badge)"
+            ],
+            colors: [
+                c("English White", "#f4f4f1"),
+                c("Arctic White", "#f8fafc"),
+                c("Tempest Grey", "#555b62"),
+                c("Jubilee Silver", "#bfc5cd"),
+                c("Anthracite", "#363a40"),
+                c("Contrast Tungsten", "#70747a"),
+                c("Graphite", "#43474e"),
+                c("Iguazu Blue", "#1c4a6b"),
+                c("Salamanca Blue", "#234e8c"),
+                c("Midnight Sapphire", "#14223d"),
+                c("Black Diamond", "#121318"),
+                c("Chartreuse", "#b3bd38"),
+                c("Scala Red", "#8e1b26"),
+                c("Bohemian Red", "#a4242b"),
+                c("Dark Emerald", "#143829")
+            ],
+            variants: [
+                pv("Spectre Coupe (577 bhp)", "Electric", "Single-Speed AWD", "₹7.50 Cr", "₹8.62 Cr", "530 km/charge (WLTP claimed)", "102 kWh Dual-Motor Electric (577 bhp / 900 Nm), AWD", "Planar Suspension, Starlight Doors & illuminated Pantheon Grille", 75000000, 86220831, 7551000),
+                pv("Spectre Black Badge (650 bhp)", "Electric", "Single-Speed AWD", "₹9.50 Cr", "₹10.92 Cr", "530 km/charge (WLTP claimed)", "102 kWh Dual-Motor Electric (650 bhp / 1,075 Nm), AWD", "Black Badge 650 bhp electric super coupe with Spirited Mode", 95000000, 109192079, 9551000)
+            ]
+        },
+
+        "ferrari-12cilindri": {
+            status: "On Sale (India)",
+            seating: "2 Seater",
+            segment: "Naturally Aspirated V12 Grand Tourer",
+            powertrain: "6.5L Naturally Aspirated V12 (830 hp / 678 Nm), 8-Speed DCT, RWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.autotrader.co.uk/content/news/new-ferrari-12cilindri-coming-soon-specs-price-and-release-info",
+            keyFeatures: [
+                "6.5L naturally aspirated V12 revving to 9,500 rpm (0-100 kmph in 2.9s, >340 kmph)",
+                "Active rear aerodynamic flaps integrated into rear deck",
+                "4-Wheel Independent Steering & Side Slip Control 8.0 with brake-by-wire",
+                "Triple-display HMI (15.6-inch driver, 10.25-inch central, 8.8-inch passenger)",
+                "Fixed tinted glass roof (Coupe) or 14-second retractable hardtop (Spider)",
+                "Optional 15-speaker 1,600W Burmester audio & adaptive cruise control"
+            ],
+            colors: [
+                c("Rosso Imola", "#8c1320"),
+                c("Rosso Corsa", "#d40000"),
+                c("Giallo Montecarlo", "#f2c300"),
+                c("Bianco Artico", "#f4f6f8"),
+                c("Celeste Trevi", "#7eb0c8"),
+                c("Blu Corsa", "#1b4b9c"),
+                c("Argento Nurburgring", "#b9c0c8")
+            ],
+            variants: [
+                pv("12Cilindri Coupe", "Petrol", "8-Speed DCT RWD", "₹8.50 Cr", "~₹10.46 Cr (est.)", "6.45 kmpl (WLTP claimed)", "6.5L Naturally Aspirated V12 (830 hp / 678 Nm), 8-Speed DCT, RWD", "9,500 rpm V12 Berlinetta with active rear aero flaps & glass roof", 85000000, 104550000),
+                pv("12Cilindri Spider", "Petrol", "8-Speed DCT RWD", "₹9.15 Cr", "~₹11.25 Cr (est.)", "6.45 kmpl (WLTP claimed)", "6.5L Naturally Aspirated V12 (830 hp / 678 Nm), 8-Speed DCT, RWD", "14-second retractable hardtop V12 Spider with 4-Wheel Independent Steering", 91500000, 112545000)
+            ]
+        },
+
+        "lamborghini-revuelto": {
+            status: "On Sale (India)",
+            seating: "2 Seater",
+            segment: "V12 Plug-in Hybrid Flagship Supercar",
+            powertrain: "6.5L Naturally Aspirated V12 + 3 Electric Motors PHEV (1,001 bhp), 8-Speed DCT, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.lamborghini.com/en-en/models/revuelto-models/revuelto",
+            keyFeatures: [
+                "1,001 bhp HPEV (High Performance Electrified Vehicle) V12 powertrain (0-100 kmph in 2.5s)",
+                "Full carbon-fibre 'monofuselage' chassis & iconic scissor doors",
+                "Electric torque-vectoring front e-axle & rear-wheel steering",
+                "13 drive modes including zero-emission Città (EV) & Corsa track modes",
+                "Triple-screen cockpit (12.3-inch cluster, 8.4-inch vertical display, 9.1-inch passenger)",
+                "Active rear wing & carbon-ceramic brakes"
+            ],
+            colors: [
+                c("Arancio Apodis", "#f45b18"),
+                c("Verde Scandal", "#84b828"),
+                c("Giallo Inti", "#f0b400"),
+                c("Bianco Monocerus", "#f6f7f9"),
+                c("Nero Aldebaran", "#14161a"),
+                c("Blu Cepheus", "#266db8"),
+                c("Grigio Acheso", "#5f646d"),
+                c("Rosso Mars (16 standard shades + Ad Personam 400+ shades)", "#c91e23")
+            ],
+            variants: [
+                pv("Revuelto Standard", "Plug-in Hybrid", "8-Speed DCT AWD", "₹8.70 Cr", "₹10.70 Cr", "8.4 kmpl (combined PHEV); ~10 km pure EV stealth mode", "6.5L NA V12 + 3 Electric Motors PHEV (1,001 bhp), 8-Speed DCT, AWD", "1,001 bhp carbon monofuselage HPEV with scissor doors & 2.5s 0–100 km/h", 87034965, 107010838, 15717294)
+            ]
+        },
+
+        "ferrari-purosangue": {
+            status: "On Sale (India)",
+            seating: "4 Seater",
+            segment: "V12 Ultra-Luxury Performance SUV",
+            powertrain: "6.5L Naturally Aspirated V12 (715 bhp / 716 Nm), 8-Speed DCT, 4RM-S AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
+            keyFeatures: [
+                "First four-door, four-seater Ferrari with rear-hinged electric Welcome Doors",
+                "6.5L naturally aspirated V12 with 310 kmph top speed",
+                "Ferrari Active Suspension Technology (Multimatic TrueActive Spool Valve dampers)",
+                "Four individual deeply bolstered heated/massage bucket seats",
+                "Standard carbon-fibre roof (optional electrochromic glass roof)",
+                "Dual-cockpit cabin with 10.2-inch passenger screen & Burmester 3D High-End audio"
+            ],
+            colors: [
+                c("Bianco Italia", "#f3f5f8"),
+                c("Blu Corsa", "#1b4b9c"),
+                c("Rosso Portofino", "#7f1826"),
+                c("Nero Purosangue", "#14161a"),
+                c("Grigio Titanio Metallizzato", "#7a8088"),
+                c("Argento Nurburgring", "#b9c0c8"),
+                c("Rosso Corsa", "#d40000"),
+                c("Giallo Modena", "#f3c300")
+            ],
+            variants: [
+                pv("Purosangue V12", "Petrol", "8-Speed DCT AWD", "₹9.93 Cr", "₹12.21 Cr", "9.0 kmpl (user-reported); ~5.8 kmpl WLTP", "6.5L Naturally Aspirated V12 (715 bhp / 716 Nm), 8-Speed DCT, 4RM-S AWD", "Four-door V12 Thoroughbred with Welcome Doors & TrueActive suspension", 99324324, 122109080, 17929376)
+            ]
+        },
+
+        "rolls-royce-cullinan-series-ii": {
+            status: "On Sale (India)",
+            seating: "5 Seater",
+            segment: "Flagship V12 Ultra-Luxury SUV",
+            powertrain: "6.75L Twin-Turbo V12 (563–600 bhp / 850–900 Nm), 8-Speed AT, AWD",
+            priceReferenceDate: PREMIUM_META.priceReferenceDate,
+            taxNote: PREMIUM_META.iceTaxNote,
+            sourcePageUrl: "https://www.rollsroycelongisland.com/2026-rolls-royce-cullinan-series-ii-c-3932/",
+            keyFeatures: [
+                "6.75L Twin-Turbo V12 with Flagbearer camera-scanned air suspension",
+                "Full-width glass dashboard fascia with Illuminated Fascia & Spirit of Ecstasy Clock Cabinet",
+                "Illuminated Pantheon Grille & rear-hinged power coach doors",
+                "Starlight Headliner, rear theatre screens & champagne cooler console",
+                "Darkened exterior chrome, technical carbon weave & Low Mode (Black Badge)",
+                "Optional tailgate Viewing Suite & bespoke interior customization"
+            ],
+            colors: [
+                c("Midnight Blue", "#162642"),
+                c("Diamond Black", "#111317"),
+                c("Salamanca Blue", "#234e8c"),
+                c("Jubilee Silver", "#bfc5cd"),
+                c("Darkest Tungsten", "#474b52"),
+                c("Scala Red", "#8e1b26"),
+                c("Anthracite", "#363a40"),
+                c("Bohemian Red", "#a4242b"),
+                c("Arctic White", "#f8fafc"),
+                c("Silver", "#c7ccd3"),
+                c("English White (plus infinite Bespoke colours)", "#f4f4f1")
+            ],
+            variants: [
+                pv("Cullinan Series II (563 bhp)", "Petrol", "8-Speed AT AWD", "₹10.50 Cr", "~₹12.92 Cr (est.)", "6.2 – 6.6 kmpl (ARAI/WLTP claimed)", "6.75L Twin-Turbo V12 (563 bhp / 850 Nm), 8-Speed AT, AWD", "Flagbearer air suspension, Illuminated Fascia & Spirit of Ecstasy Clock Cabinet", 105000000, 129150000),
+                pv("Cullinan Black Badge Series II (600 bhp)", "Petrol", "8-Speed AT AWD", "₹12.25 Cr", "₹15.08 Cr", "6.2 – 6.6 kmpl (ARAI/WLTP claimed)", "6.75L Twin-Turbo V12 (600 bhp / 900 Nm), 8-Speed AT, AWD", "600 bhp Black Badge V12 with darkened chrome, technical carbon & Low Mode", 122500000, 150800000)
             ]
         }
     };

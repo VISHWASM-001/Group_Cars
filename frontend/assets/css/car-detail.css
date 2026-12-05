@@ -44,6 +44,11 @@
     --cat-accent-soft: rgba(8, 145, 178, 0.14);
 }
 
+.car-detail-page[data-category="Premium Cars"] {
+    --cat-accent: #b45309;
+    --cat-accent-soft: rgba(217, 119, 6, 0.16);
+}
+
 .car-detail-shell {
     width: min(calc(100% - 32px), 1200px);
     margin: 0 auto;
@@ -126,7 +131,7 @@
     object-position: center center;
     opacity: 0;
     transform: scale(0.96);
-    transition: opacity 600ms ease, transform 900ms var(--ease-apple);
+    transition: opacity 200ms ease, transform 500ms var(--ease-apple);
 }
 
 .car-hero-media img.loaded {
@@ -752,6 +757,24 @@
     .variant-pill-meta {
         font-size: 12px;
     }
+}
+
+.key-features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 720px);
+    margin-top: 6px;
+    text-align: center;
+}
+
+.key-features-list li {
+    color: var(--text-secondary);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
 }
 
 @media (prefers-reduced-motion: reduce) {
