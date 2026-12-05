@@ -3,8 +3,38 @@
 
     const CATALOG = Array.isArray(window.CARS_CATALOG) ? window.CARS_CATALOG : [];
 
+    const RESOLVED_CACHE_STORAGE_KEY = "group_cars_resolved_images_v1";
     const resolvedUrlCache = new Map();
     const apiLookupInFlight = new Map();
+
+    try {
+        if (typeof sessionStorage !== "undefined") {
+            const raw = sessionStorage.getItem(RESOLVED_CACHE_STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === "object") {
+                    Object.entries(parsed).forEach(([key, val]) => {
+                        if (typeof val === "string" && val) {
+                            resolvedUrlCache.set(key, val);
+                        }
+                    });
+                }
+            }
+        }
+    } catch {
+        // Ignore storage read failures
+    }
+
+    function persistResolvedImageUrl(cacheKey, url) {
+        try {
+            if (typeof sessionStorage === "undefined") return;
+            const current = JSON.parse(sessionStorage.getItem(RESOLVED_CACHE_STORAGE_KEY) || "{}");
+            current[cacheKey] = url;
+            sessionStorage.setItem(RESOLVED_CACHE_STORAGE_KEY, JSON.stringify(current));
+        } catch {
+            // Ignore storage write failures
+        }
+    }
 
     const state = {
         activeCategory: "All",
@@ -13,7 +43,10 @@
         intervalMs: 4500,
         elapsedMs: 0,
         lastTickMs: null,
-        rafId: null
+        rafId: null,
+        heroInitialSettled: false,
+        gridWarmupToken: 0,
+        pendingThumbWarmups: []
     };
 
     const dom = {
@@ -59,9 +92,9 @@
         return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     }
 
-    async function fetchWikipediaImage(title) {
+    async function fetchWikipediaImage(title, width = 960) {
         if (!title) return null;
-        const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=1400&format=json&origin=*`;
+        const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(title)}&prop=pageimages&pithumbsize=${width}&format=json&origin=*`;
         const response = await fetch(url);
         if (!response.ok) return null;
         const data = await response.json();
@@ -71,9 +104,9 @@
         return firstPage?.thumbnail?.source || null;
     }
 
-    async function fetchCommonsSearchImage(query) {
+    async function fetchCommonsSearchImage(query, width = 960) {
         if (!query) return null;
-        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=1400&format=json&origin=*`;
+        const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(query)}&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=${width}&format=json&origin=*`;
         const response = await fetch(url);
         if (!response.ok) return null;
         const data = await response.json();
@@ -89,21 +122,22 @@
         return null;
     }
 
-    async function resolveDynamicOnlineImage(car) {
-        if (apiLookupInFlight.has(car.name)) {
-            return apiLookupInFlight.get(car.name);
+    async function resolveDynamicOnlineImage(car, width = 960) {
+        const lookupKey = `${width}:${car.name}`;
+        if (apiLookupInFlight.has(lookupKey)) {
+            return apiLookupInFlight.get(lookupKey);
         }
 
         const promise = (async () => {
             try {
-                const wikiImg = await fetchWikipediaImage(car.wikiTitle);
+                const wikiImg = await fetchWikipediaImage(car.wikiTitle, width);
                 if (wikiImg) return wikiImg;
             } catch {
                 // Fall through to Commons search
             }
 
             try {
-                const commonsImg = await fetchCommonsSearchImage(car.searchQuery || car.name);
+                const commonsImg = await fetchCommonsSearchImage(car.searchQuery || car.name, width);
                 if (commonsImg) return commonsImg;
             } catch {
                 // Fall through to SVG placeholder
@@ -112,47 +146,89 @@
             return buildOfflinePlaceholder(car);
         })();
 
-        apiLookupInFlight.set(car.name, promise);
+        apiLookupInFlight.set(lookupKey, promise);
         return promise;
     }
 
+    function getVariantImageConfig(car, variant) {
+        if (variant === "thumb") {
+            return {
+                width: 500,
+                cacheKey: `thumb:${car.slug || car.name}`,
+                primary: car.thumbImage || car.image,
+                fallback: car.thumbFallbackImage || car.fallbackImage
+            };
+        }
+        return {
+            width: 960,
+            cacheKey: `hero:${car.slug || car.name}`,
+            primary: car.image,
+            fallback: car.fallbackImage
+        };
+    }
+
     /**
-     * Attaches an image with multi-tier online fallback and shimmer completion callback.
+     * Attaches an image with multi-tier online fallback and completion callback.
      */
-    function attachCarImage(img, car, onReady) {
+    function attachCarImage(img, car, options) {
+        const config = typeof options === "function"
+            ? { variant: "hero", onReady: options }
+            : (options || {});
+        const variant = config.variant || "hero";
+        const onReady = config.onReady;
+        const { width, cacheKey, primary, fallback } = getVariantImageConfig(car, variant);
+
         img.alt = `${car.name} (${car.category})`;
         img.referrerPolicy = "no-referrer";
         img.decoding = "async";
 
         let stage = 0;
-        const cached = resolvedUrlCache.get(car.name);
+        let settled = false;
+        const cached = resolvedUrlCache.get(cacheKey);
+
+        const notifyReady = (src) => {
+            if (settled) return;
+            settled = true;
+            if (onReady) onReady(src);
+        };
 
         const handleLoad = () => {
             img.classList.add("loaded");
-            resolvedUrlCache.set(car.name, img.currentSrc || img.src);
-            if (onReady) onReady(img.currentSrc || img.src);
+            const finalSrc = img.currentSrc || img.src;
+            resolvedUrlCache.set(cacheKey, finalSrc);
+            if (stage > 0) {
+                persistResolvedImageUrl(cacheKey, finalSrc);
+            }
+            notifyReady(finalSrc);
         };
 
         const handleError = async () => {
             stage += 1;
-            if (stage === 1 && car.fallbackImage && img.src !== car.fallbackImage) {
-                img.src = car.fallbackImage;
+            if (stage === 1 && fallback && img.src !== fallback) {
+                img.src = fallback;
                 return;
             }
             if (stage <= 2) {
-                const dynamicUrl = await resolveDynamicOnlineImage(car);
+                const dynamicUrl = await resolveDynamicOnlineImage(car, width);
                 if (dynamicUrl && img.src !== dynamicUrl) {
                     img.src = dynamicUrl;
                     return;
                 }
             }
             img.removeEventListener("error", handleError);
-            img.src = buildOfflinePlaceholder(car);
+            const placeholder = buildOfflinePlaceholder(car);
+            img.src = placeholder;
+            img.classList.add("loaded");
+            notifyReady(placeholder);
         };
 
         img.addEventListener("load", handleLoad);
         img.addEventListener("error", handleError);
-        img.src = cached || car.image;
+        img.src = cached || primary;
+
+        if (img.complete && img.naturalWidth > 0) {
+            handleLoad();
+        }
     }
 
     function buildCarDetailHref(car) {
@@ -252,9 +328,53 @@
         updateCategorySelection();
     }
 
+    function markInitialHeroSettled() {
+        if (state.heroInitialSettled) return;
+        state.heroInitialSettled = true;
+        warmPendingThumbnails(state.gridWarmupToken);
+    }
+
+    function warmPendingThumbnails(token) {
+        if (!state.heroInitialSettled || state.gridWarmupToken !== token) return;
+        if (typeof setTimeout !== "function") return;
+
+        const batch = [];
+        while (state.pendingThumbWarmups.length > 0 && batch.length < 4) {
+            const item = state.pendingThumbWarmups.shift();
+            if (item && !item.settled) {
+                batch.push(item);
+            }
+        }
+        if (batch.length === 0) return;
+
+        let remaining = batch.length;
+        let advanced = false;
+        const scheduleNext = () => {
+            if (advanced || state.gridWarmupToken !== token) return;
+            advanced = true;
+            setTimeout(() => warmPendingThumbnails(token), 40);
+        };
+
+        batch.forEach((item) => {
+            item.img.loading = "eager";
+            item.onSettled = () => {
+                remaining -= 1;
+                if (remaining <= 0) {
+                    scheduleNext();
+                }
+            };
+            if (item.settled) {
+                item.onSettled();
+            }
+        });
+
+        setTimeout(scheduleNext, 450);
+    }
+
     function renderSlideshow() {
         dom.stageTrack.innerHTML = "";
         state.slides = [...CATALOG];
+        const total = state.slides.length;
 
         state.slides.forEach((car, index) => {
             const card = document.createElement("article");
@@ -265,9 +385,16 @@
             media.className = "slide-media";
 
             const img = document.createElement("img");
-            img.loading = index < 3 ? "eager" : "lazy";
-            attachCarImage(img, car, () => {
-                card.classList.remove("is-loading");
+            img.loading = (index <= 2 || index === total - 1) ? "eager" : "lazy";
+            img.fetchPriority = index === 0 ? "high" : "auto";
+            attachCarImage(img, car, {
+                variant: "hero",
+                onReady: () => {
+                    card.classList.remove("is-loading");
+                    if (index === 0) {
+                        markInitialHeroSettled();
+                    }
+                }
             });
 
             media.appendChild(img);
@@ -284,6 +411,10 @@
             dom.stageTrack.appendChild(card);
         });
 
+        if (typeof setTimeout === "function") {
+            setTimeout(markInitialHeroSettled, 250);
+        }
+
         syncSlidePositions();
     }
 
@@ -293,6 +424,9 @@
             : CATALOG.filter((car) => car.category === state.activeCategory);
 
         dom.filmstripTrack.innerHTML = "";
+        state.gridWarmupToken += 1;
+        const token = state.gridWarmupToken;
+        state.pendingThumbWarmups = [];
 
         products.forEach((car, index) => {
             const cardBtn = document.createElement("button");
@@ -303,8 +437,26 @@
             const thumbMedia = document.createElement("div");
             thumbMedia.className = "thumb-media";
             const thumbImg = document.createElement("img");
-            thumbImg.loading = "lazy";
-            attachCarImage(thumbImg, car);
+            const isAboveFold = index < 8;
+            thumbImg.loading = isAboveFold ? "eager" : "lazy";
+            thumbImg.fetchPriority = "low";
+
+            const warmupEntry = isAboveFold
+                ? null
+                : { img: thumbImg, settled: false, onSettled: null };
+
+            attachCarImage(thumbImg, car, {
+                variant: "thumb",
+                onReady: () => {
+                    if (warmupEntry) {
+                        warmupEntry.settled = true;
+                        warmupEntry.onSettled?.();
+                    }
+                }
+            });
+            if (warmupEntry) {
+                state.pendingThumbWarmups.push(warmupEntry);
+            }
             thumbMedia.appendChild(thumbImg);
 
             const thumbCaption = document.createElement("div");
@@ -325,6 +477,7 @@
         });
 
         dom.filmstripCount.textContent = `Showing ${products.length} car${products.length === 1 ? "" : "s"}`;
+        warmPendingThumbnails(token);
     }
 
     function computeCircularOffset(index, current, total) {
@@ -334,19 +487,6 @@
         if (diff > half) diff -= total;
         if (diff < -half) diff += total;
         return diff;
-    }
-
-    function preloadAdjacentSlides() {
-        const total = state.slides.length;
-        if (total <= 1) return;
-        [1, 2, -1].forEach((delta) => {
-            const idx = (state.currentIndex + delta + total) % total;
-            const car = state.slides[idx];
-            if (!car) return;
-            const pre = new Image();
-            pre.referrerPolicy = "no-referrer";
-            pre.src = resolvedUrlCache.get(car.name) || car.image;
-        });
     }
 
     function triggerCaptionAnimation(car) {
@@ -368,10 +508,15 @@
             card.classList.remove("is-active", "is-prev", "is-next", "is-hidden-left", "is-hidden-right");
 
             const offset = computeCircularOffset(index, state.currentIndex, total);
+            const img = card.querySelector("img");
+            if (img && (offset === 0 || offset === 1 || offset === 2 || offset === -1)) {
+                img.loading = "eager";
+                img.fetchPriority = offset === 0 ? "high" : "auto";
+            }
+
             if (offset === 0) {
                 card.classList.add("is-active");
                 // Restart Ken Burns drift cleanly for each newly active slide
-                const img = card.querySelector("img");
                 if (img && img.classList.contains("loaded")) {
                     img.style.animation = "none";
                     void img.offsetWidth;
@@ -390,7 +535,6 @@
 
         const currentCar = state.slides[state.currentIndex];
         triggerCaptionAnimation(currentCar);
-        preloadAdjacentSlides();
     }
 
     function goToSlide(index) {

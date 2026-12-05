@@ -42,6 +42,11 @@
     --cat-accent-soft: rgba(8, 145, 178, 0.2);
 }
 
+.stage-wrapper[data-category="Premium Cars"] {
+    --cat-accent: #b45309;
+    --cat-accent-soft: rgba(217, 119, 6, 0.22);
+}
+
 .showroom-shell {
     width: min(calc(100% - 32px), 1240px);
     margin: 0 auto;
@@ -271,6 +276,15 @@
     color: #ffffff;
 }
 
+.category-pill[data-category="Premium Cars"]:not(.active) .category-pill-count {
+    background: rgba(217, 119, 6, 0.14);
+    color: #b45309;
+}
+
+.category-pill[data-category="Premium Cars"]:not(.active):hover {
+    color: #b45309;
+}
+
 /* Full-Bleed Borderless Stage with Bright Daylight Studio Wash */
 
 .stage-wrapper {
@@ -320,8 +334,8 @@
     will-change: transform, opacity, filter, clip-path;
     transition:
         transform var(--slide-duration) var(--ease-premium),
-        opacity 640ms ease,
-        filter 700ms ease;
+        opacity 420ms ease,
+        filter 520ms ease;
 }
 
 .slide-card.is-active {
@@ -360,7 +374,7 @@
     display: block;
     transform-origin: center center;
     opacity: 0;
-    transition: opacity 450ms ease;
+    transition: opacity 180ms ease;
 }
 
 .slide-media img.loaded {
